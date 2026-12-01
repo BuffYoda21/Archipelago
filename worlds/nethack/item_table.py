@@ -581,12 +581,12 @@ item_table: Dict[str, ItemClassification | tuple[ItemClassification, str | int]]
 
     # OTHER PROGRESSION GATING ITEMS
     "Skill Point":                                      (ItemClassification.progression | ItemClassification.useful),
-    "Progressive DLVL":                                 (ItemClassification.progression),
-    "Progressive DLVL (Gnomish Mines)":                 (ItemClassification.progression),
-    "Progressive DLVL (Sokoban)":                       (ItemClassification.progression),
-    "Progressive DLVL (Quest)":                         (ItemClassification.progression),
-    "Progressive DLVL (Vlad's Tower)":                  (ItemClassification.progression),
-    "Progressive DLVL (Elemental Planes)":              (ItemClassification.progression),
+    "Progressive Dlvl":                                 (ItemClassification.progression),
+    "Progressive Dlvl (Gnomish Mines)":                 (ItemClassification.progression),
+    "Progressive Dlvl (Sokoban)":                       (ItemClassification.progression),
+    "Progressive Dlvl (Quest)":                         (ItemClassification.progression),
+    "Progressive Dlvl (Vlad's Tower)":                  (ItemClassification.progression),
+    "Progressive Dlvl (Elemental Planes)":              (ItemClassification.progression),
     "Coin Permit":                                      (ItemClassification.progression | ItemClassification.useful),
     "Amulet Permit":                                    (ItemClassification.progression | ItemClassification.useful),
     "Weapon Permit":                                    (ItemClassification.progression | ItemClassification.useful),
