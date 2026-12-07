@@ -37,9 +37,9 @@ def connect_entrances(world: "GlyphsWorld"):
     connect_areas(world, "Region 1F",       "Region 1A",            lambda state: can_dash(state, player))
     connect_areas(world, "Region 1F",       "Region 1C",            lambda state: True)
     if world.options.LogicalWallJumps.value:
-        connect_areas(world, "Region 1F",   "Region 2A",            lambda state: can_dash(state, player)                           and can_press_buttons(state, world, ["R1F Right"]))
-    else:
         connect_areas(world, "Region 1F",   "Region 2A",            lambda state: can_dash(state, player))
+    else:
+        connect_areas(world, "Region 1F",   "Region 2A",            lambda state: can_dash(state, player)                           and can_press_buttons(state, world, ["R1F Right"]))
     connect_areas(world, "Region 2A",       "Region 1F",            lambda state: True)
     connect_areas(world, "Region 2A",       "Region 2B",            lambda state: can_dash(state, player)                           and can_press_buttons(state, world, ["R2A Gate Left", "R2A Upper"]))
     connect_areas(world, "Region 2B",       "Region 2E",            lambda state: can_dash(state, player))
