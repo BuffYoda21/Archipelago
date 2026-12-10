@@ -63,7 +63,10 @@ def connect_entrances(world: "GlyphsWorld"):
         world.multiworld.register_indirect_condition(world.get_region("Region 1E"),
             connect_areas(world, "Region 2G", "Region 2O",          lambda state: flower_puzzle_completion(state, world, 2))
         )
-    connect_areas(world, "Region 2I",       "Region 2H",            lambda state: can_dash(state, player)                           and can_press_buttons(state, world, ["R2H Lower", "R2I Lower Left", "R2I Lower Middle", "R2I Upper Left", "R2I Upper Middle", "R2I Right"]))
+    if world.options.LogicalWallJumps.value:
+        connect_areas(world, "Region 2I",   "Region 2H",            lambda state: can_dash(state, player)                           and can_press_buttons(state, world, ["R2H Lower", "R2I Upper Left", "R2I Upper Middle", "R2I Right"]))
+    else:
+        connect_areas(world, "Region 2I",   "Region 2H",            lambda state: can_dash(state, player)                           and can_press_buttons(state, world, ["R2H Lower", "R2I Lower Left", "R2I Lower Middle", "R2I Upper Left", "R2I Upper Middle", "R2I Right"]))
     if world.options.LogicalWallJumps.value:
         connect_areas(world, "Region 2I",   "Region 2J",            lambda state: can_dash(state, player))
     else:
