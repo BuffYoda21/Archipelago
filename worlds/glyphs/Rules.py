@@ -277,7 +277,7 @@ def set_rules(world: "GlyphsWorld"):
         construct_rule(world, "(R3) Smile Token Puzzle 7 - No Dash",            lambda state: can_dash(state, player)                   and has_grapple(state, player)                      and can_press_buttons(state, world, ["R3G Left", "R3G Right"]))
     construct_rule(world, "(R3) Wizard Reward",                                 lambda state: collapse_available(state, player)         and can_dash(state, player))
     construct_rule(world, "(R3) Room Below Wizard Pickup",                      lambda state: can_dash(state, player)                   and has_grapple(state, player)                      and can_press_buttons(state, world, ["R3E Upper"]))
-    construct_rule(world, "(R3) Master Puzzle 3 - Counters",                    lambda state: can_dash_attack(state, player)            and has_grapple(state, player)                      and has_sword(state, player))
+    construct_rule(world, "(R3) Master Puzzle 3 - Counters",                    lambda state: can_dash_attack(state, player)            and has_grapple(state, player)                      and has_sword(state, player)    and can_press_buttons(state, world, ["R3F Right"]))
     
 
     # Region 4
