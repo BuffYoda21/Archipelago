@@ -3,6 +3,7 @@ from typing import Any
 
 from Options import get_option_groups
 from worlds.AutoWorld import World
+from .dungeon import Dungeon
 from .web_world import NHWebWorld
 from .options import NHOptions
 from .locations import LOCATION_NAME_TO_ID, create_all_locations
@@ -24,14 +25,16 @@ class NHWorld(World):
     location_name_to_id = LOCATION_NAME_TO_ID
     item_name_to_id = ITEM_NAME_TO_ID
 
-    origin_region_name = "foo"
+    origin_region_name = "Dlvl 1"
 
-    randomized_appearances: Mapping[str, str]
+    id2unid: Mapping[str, str]
+    dungeon_layout: Dungeon
 
     def generate_early(self) -> None:
         if not self.options.identify_items.value:
             randomize_item_appearances(self)
-        print(self.randomized_appearances)
+        if self.options.dlvlsanity.value:
+            self.multiworld.push_precollected(create_item(self, "Progressive Dlvl"))
         
     def create_regions(self) -> None:
         create_and_connect_regions(self)
@@ -51,13 +54,15 @@ class NHWorld(World):
     #    return get_random_filler_item_name(self)
     
     def fill_slot_data(self) -> Mapping[str, Any]:
-        slot_data: Mapping[str, Any] = {}
         option_groups = get_option_groups(type(self))
 
-        slot_data["options"] = {
-            group_name: self.options.as_dict(*group_options.keys(), toggles_as_bools=True)
-            for group_name, group_options in option_groups.items()
+        slot_data: Mapping[str, Any] = {
+            "options": {
+                group_name: self.options.as_dict(*group_options.keys(), toggles_as_bools=True)
+                for group_name, group_options in option_groups.items()
+            },
+            "appearance_mapping": None if self.options.identify_items.value else self.id2unid,
+            "dungeon_layout": self.dungeon_layout.as_dict()
         }
-        slot_data["randomized_appearances"] = self.randomized_appearances
 
         return slot_data

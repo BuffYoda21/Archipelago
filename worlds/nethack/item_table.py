@@ -22,6 +22,8 @@ FLUORITE = 12
 item_table: Dict[str, ItemClassification | tuple[ItemClassification, str | int]] = {
     # ITEM NAME ----------------------------------------- DEFAULT CLASSIFICATION --------- UNIDENTIFIED APPEARANCE #
 
+    "INVALID_ITEM":                                     (ItemClassification.filler), # FOR DEBUG
+
     # GOLD
     "Small Pile of Zorkmids":                           (ItemClassification.filler), # 1-50 gold
     "Medium Pile of Zorkmids":                          (ItemClassification.filler), # 51-250 gold

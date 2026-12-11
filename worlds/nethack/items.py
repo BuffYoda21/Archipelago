@@ -70,13 +70,37 @@ def randomize_item_appearances(world: NHWorld) -> None:
     for appearance_list in unidentified:
         world.random.shuffle(appearance_list)
 
-    combined_list_identified = list(chain.from_iterable(identified))
-    combined_list_unidentifed = list(chain.from_iterable(unidentified))
+    for i in range(len(identified)):
+        while len(unidentified[i]) > len(identified[i]):
+            unidentified[i].pop(len(identified[i]))
 
-    world.randomized_appearances = {
-        combined_list_identified[i]: combined_list_unidentifed[i] for i in range(len(combined_list_identified))
+    combined_list_identified = list(chain.from_iterable(identified))
+    combined_list_unidentified = list(chain.from_iterable(unidentified))
+
+    for key in item_table:
+        data = item_table.get(key)
+        if data is None or isinstance(data, ItemClassification) or isinstance(data[1], int):
+            continue
+        combined_list_identified.append(key)
+        combined_list_unidentified.append(data[1])
+
+    world.id2unid = {
+        combined_list_identified[i]: combined_list_unidentified[i] for i in range(len(combined_list_identified))
     }
-                
+
+def to_unidentified_appearance(world: NHWorld, id_name: str) -> str:
+    return world.id2unid.get(id_name, id_name)
+
+def to_identified_appearance(world: NHWorld, unid_name_to_find: str) -> list[str]:
+    results: list[str] = []
+    if world.options.identify_items.value:
+        return ["INVALID_ITEM"]
+    for id_name, unid_name in world.id2unid.items():
+        if unid_name == unid_name_to_find:
+            results.append(id_name)
+    if len(results) == 0:
+        return ["INVALID_ITEM"]
+    return results
 
 # placeholder
 def create_all_items(world: NHWorld) -> None:
@@ -87,17 +111,22 @@ def create_all_items(world: NHWorld) -> None:
     world.multiworld.itempool += itempool
 
 def create_item(world: NHWorld, name: str) -> NHItem:
-    data = item_table[name]
-    classification = ItemClassification.filler
-    unid_name = name
-    if data is ItemClassification:
-        classification = data
-    elif data is tuple[ItemClassification, str | int]:
-        classification = data[0]
-        if data[1] is str:
-            unid_name = data[1]
-        else:
-            pass # Get randomized appearance here
+    if name in item_table:
+        id_name = name
+    else:
+        # Supplying an ambiguious unidentified appearance to create_item should select a random true item since that info was not provided
+        # Later need to change this to somehow account for vanilla rarities of items
+        possibilities = to_identified_appearance(world, name)
+        id_name = world.random.choice(possibilities)
 
-    # add if else block to differintiate between using identified vs unidentified items server side based on user options
-    return NHItem(name, classification, ITEM_NAME_TO_ID[name], world.player)
+    data = item_table[id_name]
+    classification = data if isinstance(data, ItemClassification) else data[0]
+
+    if world.options.identify_items.value:
+        item_name = id_name
+    else:
+        item_name = to_unidentified_appearance(world, id_name)
+
+    code = ITEM_NAME_TO_ID[item_name]
+
+    return NHItem(item_name, classification, code, world.player)
