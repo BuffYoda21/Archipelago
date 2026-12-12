@@ -25,7 +25,7 @@ base_locations = {
     "The Amulet of Yendor",
 }
 
-def build_location_name_to_id() -> dict[str, int]:
+def populate_location_name_to_id() -> dict[str, int]:
     index = 0
 
     def next_index() -> int:
@@ -51,6 +51,8 @@ def build_location_name_to_id() -> dict[str, int]:
         out.update({f"Vlad {lvl}: Item {i}": next_index() for i in range(1, 30)})
 
     return out
+
+LOCATION_NAME_TO_ID = populate_location_name_to_id()
 
 def create_all_locations(world: NHWorld) -> None:
     create_locations(world)
