@@ -178,6 +178,14 @@ def create_and_connect_regions(world: NHWorld) -> None:
     to = "Wizard's Tower"
     connect_regions(world, frm, to, CanReachRegion("Fake Wiztower 2"))
 
+    frm = f"Dlvl {world.dungeon_layout.fake_wiz_1}"
+    to = f"Fake Wiztower 1"
+    connect_regions(world, frm, to)
+
+    frm = f"Dlvl {world.dungeon_layout.fake_wiz_2}"
+    to = f"Fake Wiztower 2"
+    connect_regions(world, frm, to)
+
     frm = f"Dlvl {world.dungeon_layout.juiblex_level}"
     to = "Juiblex's Swamp"
     connect_regions(world, frm, to)
