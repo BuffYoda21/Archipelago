@@ -87,40 +87,40 @@ class GlyphsWorld(World):
                 if opt is not None:
                     setattr(self.options, key, opt.from_any(value))
 
-        if self.options.ShardBundleMinSize.value > self.options.ShardBundleMaxSize.value:
-            tmp = self.options.ShardBundleMinSize.value
-            self.options.ShardBundleMinSize.value = self.options.ShardBundleMaxSize.value
-            self.options.ShardBundleMaxSize.value = tmp
+        if self.options.shard_bundle_min_size.value > self.options.shard_bundle_max_size.value:
+            tmp = self.options.shard_bundle_min_size.value
+            self.options.shard_bundle_min_size.value = self.options.shard_bundle_max_size.value
+            self.options.shard_bundle_max_size.value = tmp
 
         # This can be increased if the world gets less restrictive
         # Goal is to keep failure rate <=0.1% in the fuzzer
-        if not self.options.ButtonSanity.value and self.options.ButtonShardPercent.value > 1:
-            self.options.ButtonShardPercent.value = 1
+        if not self.options.button_sanity.value and self.options.button_shard_percent.value > 1:
+            self.options.button_shard_percent.value = 1
 
         self.multiworld.push_precollected(create_item(self, "Map"))
 
-        if not self.options.HatShuffle.value:
+        if not self.options.hat_shuffle.value:
             for item_name, item_data in hats.items():
                 for _ in range(item_data.count or 1):
                     self.multiworld.push_precollected(create_item(self, item_name))
 
-        if self.options.StartingSword.value:
+        if self.options.starting_sword.value:
             self.multiworld.push_precollected(create_item(self, "Progressive Sword"))
-        elif not self.options.SwordlessCombat.value:
+        elif not self.options.swordless_combat.value:
             self.multiworld.early_items[self.player]["Progressive Sword"] = 1
 
-        if self.options.StartingDash.value:
+        if self.options.starting_dash.value:
             self.multiworld.push_precollected(create_item(self, "Progressive Dash Orb"))
         else:
             self.multiworld.early_items[self.player]["Progressive Dash Orb"] = 1
 
         if not self.is_ut:
-            randomize_buttons(self, self.options.RandomButtonColorPercent.value, self.options.ButtonShardPercent.value)
+            randomize_buttons(self, self.options.random_button_color_percent.value, self.options.button_shard_percent.value)
 
             early_button_1 = self.buttons["R1C First"]
             early_button_2 = self.buttons["R1C Second"]
 
-            if not self.options.StartingDash.value:
+            if not self.options.starting_dash.value:
                 if early_button_1.color != ButtonColor.RED:
                     early_button_1.color = ButtonColor.RED
                 if early_button_2.color != ButtonColor.RED:
@@ -129,7 +129,7 @@ class GlyphsWorld(World):
         r1_roadblock_button_1 = self.buttons["R1F Right"]
         r1_roadblock_button_2 = self.buttons["R2A Gate Left"]
 
-        if r1_roadblock_button_1.isBroken and not self.options.LogicalWallJumps.value:
+        if r1_roadblock_button_1.isBroken and not self.options.logical_wall_jumps.value:
             self.multiworld.early_items[self.player][r1_roadblock_button_1.shardName] = 1
         if r1_roadblock_button_2.isBroken:
             self.multiworld.early_items[self.player][r1_roadblock_button_2.shardName] = 1
@@ -153,31 +153,31 @@ class GlyphsWorld(World):
         prices = get_shop_prices(self)
         slot_data: Dict[str, object] = {
             "options": {
-                "goal":                         self.options.Goal.value,
-                "starting_sword":               self.options.StartingSword.value,
-                "starting_dash":                self.options.StartingDash.value,
-                "death_link":                   self.options.DeathLink.value,
-                "random_shop_prices":           self.options.RandomShopPrices.value,
-                "random_button_color_percent":  self.options.RandomButtonColorPercent.value,
-                "exclude_black":                self.options.ExcludeBlack.value,
-                "button_sanity":                self.options.ButtonSanity.value,
-                "button_shard_percent":         self.options.ButtonShardPercent.value,
-                "shard_bundle_min_size":        self.options.ShardBundleMinSize.value,
-                "shard_bundle_max_size":        self.options.ShardBundleMaxSize.value,
-                "enable_traps":                 self.options.EnableTraps.value,
-                "trap_types":                   self.options.TrapTypes.value,
-                "hat_shuffle":                  self.options.HatShuffle.value,
-                "swordless_combat":             self.options.SwordlessCombat.value,
-                "dash_puzzles_solved":          self.options.DashPuzzlesSolved.value,
-                "logic_wall_jumps":             self.options.LogicalWallJumps.value,
-                "flowing_puzzle_skips":         self.options.FlowerPuzzleSkips.value,
-                "wizard_requirements":          self.options.WizardRequirements.value,
-                "wraith_requirements":          self.options.WraithRequirements.value,
-                "wraith_silver_count":          self.options.WraithSilverCount.value,
-                "wraith_gold_count":            self.options.WraithGoldCount.value,
-                "wraith_smile_count":           self.options.WraithSmileCount.value,
-                "wraith_rune_count":            self.options.WraithRuneCount.value,
-                "wraith_glyphstone_count":      self.options.WraithGlyphstoneCount.value,
+                "goal":                         self.options.goal.value,
+                "starting_sword":               self.options.starting_sword.value,
+                "starting_dash":                self.options.starting_dash.value,
+                "death_link":                   self.options.death_link.value,
+                "random_shop_prices":           self.options.random_shop_prices.value,
+                "random_button_color_percent":  self.options.random_button_color_percent.value,
+                "exclude_black":                self.options.exclude_black.value,
+                "button_sanity":                self.options.button_sanity.value,
+                "button_shard_percent":         self.options.button_shard_percent.value,
+                "shard_bundle_min_size":        self.options.shard_bundle_min_size.value,
+                "shard_bundle_max_size":        self.options.shard_bundle_max_size.value,
+                "enable_traps":                 self.options.enable_traps.value,
+                "trap_types":                   self.options.trap_types.value,
+                "hat_shuffle":                  self.options.hat_shuffle.value,
+                "swordless_combat":             self.options.swordless_combat.value,
+                "dash_puzzles_solved":          self.options.dash_puzzles_solved.value,
+                "logic_wall_jumps":             self.options.logical_wall_jumps.value,
+                "flowing_puzzle_skips":         self.options.flower_puzzle_skips.value,
+                "wizard_requirements":          self.options.wizard_requirements.value,
+                "wraith_requirements":          self.options.wraith_requirements.value,
+                "wraith_silver_count":          self.options.wraith_silver_count.value,
+                "wraith_gold_count":            self.options.wraith_gold_count.value,
+                "wraith_smile_count":           self.options.wraith_smile_count.value,
+                "wraith_rune_count":            self.options.wraith_rune_count.value,
+                "wraith_glyphstone_count":      self.options.wraith_glyphstone_count.value,
             },
             "option_names": {
                 "goal":                 ["False Ending", "Good Ending", "True Ending", "All Star Endings", "Epilogue", "All Endings"],
@@ -199,13 +199,13 @@ class GlyphsWorld(World):
         return slot_data
 
     def write_spoiler(self, spoiler_handle: TextIO) -> None:
-        if self.options.RandomShopPrices.value:
+        if self.options.random_shop_prices.value:
             spoiler_handle.write(f"\nGLYPHS: Smile Shop Prices ({self.player_name}): {get_shop_prices(self)}\n")
-        if self.options.RandomButtonColorPercent.value != 0:
+        if self.options.random_button_color_percent.value != 0:
             spoiler_handle.write(f"\nGLYPHS: Button Colors ({self.player_name}): {get_button_color_spoiler_data(self)}\n")
-        if self.options.ButtonShardPercent.value != 0:
+        if self.options.button_shard_percent.value != 0:
             spoiler_handle.write(f"\nGLYPHS: Broken Buttons ({self.player_name}): {get_broken_button_spoiler_data(self)}\n")
-        if self.options.ShardBundleMaxSize.value > 1:
+        if self.options.shard_bundle_max_size.value > 1:
             spoiler_handle.write(f"\nGLYPHS: Shard Bundles ({self.player_name}): {get_shard_bundle_spoiler_data(self)}\n")
 
     def collect(self, state: "CollectionState", item: "Item") -> bool:

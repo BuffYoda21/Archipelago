@@ -12,20 +12,20 @@ if TYPE_CHECKING:
 def set_macro_rules(world: "GlyphsWorld") -> None:
     player = world.player
 
-    if world.options.LogicalWallJumps.value:
+    if world.options.logical_wall_jumps.value:
         world.wall_jump_rule = lambda state: can_dash(state, player)
     else:
         world.wall_jump_rule = lambda state: False
 
-    if world.options.SwordlessCombat.value:
+    if world.options.swordless_combat.value:
         world.can_fight_rule = lambda state: state.has("Progressive Sword", player, 1) or state.has("Progressive Dash Orb", player, 2)
     else:
         world.can_fight_rule = lambda state: state.has("Progressive Sword", player, 1)
 
-    required_glyphstones = world.options.WizardRequirements.value
+    required_glyphstones = world.options.wizard_requirements.value
     world.wizard_available_rule = lambda state: state.has("Glyphstone", player, required_glyphstones)
 
-    key = world.options.WraithRequirements.current_key.lower()
+    key = world.options.wraith_requirements.current_key.lower()
     if key == "none":
         world.wraith_available_rule = lambda state: True
     elif key == "vanilla":
@@ -33,19 +33,19 @@ def set_macro_rules(world: "GlyphsWorld") -> None:
     elif key == "intended":
         world.wraith_available_rule = lambda state: state.has("Silver Shard", player, 15) and state.has("Glyphstone", player, 3)
     elif key == "silver_shards":
-        count = world.options.WraithSilverCount.value
+        count = world.options.wraith_silver_count.value
         world.wraith_available_rule = lambda state: state.has("Silver Shard", player, count)
     elif key == "gold_shards":
-        count = world.options.WraithGoldCount.value
+        count = world.options.wraith_gold_count.value
         world.wraith_available_rule = lambda state: state.has("Gold Shard", player, count)
     elif key == "smile_tokens":
-        count = world.options.WraithSmileCount.value
+        count = world.options.wraith_smile_count.value
         world.wraith_available_rule = lambda state: state.has("Smile Token", player, count)
     elif key == "rune_cubes":
-        count = world.options.WraithRuneCount.value
+        count = world.options.wraith_rune_count.value
         world.wraith_available_rule = lambda state: state.has("Rune Cube", player, count)
     elif key == "glyphstones":
-        count = world.options.WraithGlyphstoneCount.value
+        count = world.options.wraith_glyphstone_count.value
         world.wraith_available_rule = lambda state: state.has("Glyphstone", player, count)
 
     world.macro_init = True

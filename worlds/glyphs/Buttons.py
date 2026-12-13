@@ -36,7 +36,7 @@ def randomize_buttons(world: "GlyphsWorld", color_percentage: int = 0, shard_per
                 if button.startswith("R2") and not button.startswith("R2K") and world.buttons[button].color == ButtonColor.YELLOW:
                     world.buttons[button].color = world.buttons[button].validColors[world.random.randint(0, len(world.buttons[button].validColors) - 1)]
             
-            while world.options.ExcludeBlack.value and world.buttons[button].color == ButtonColor.BLACK:
+            while world.options.exclude_black.value and world.buttons[button].color == ButtonColor.BLACK:
                 world.buttons[button].color = world.buttons[button].validColors[world.random.randint(0, len(world.buttons[button].validColors) - 1)]
 
     buttons_to_randomize.clear()

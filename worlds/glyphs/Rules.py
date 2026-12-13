@@ -19,7 +19,7 @@ def connect_entrances(world: "GlyphsWorld"):
     connect_areas(world, "Menu",            "Region 1A",            lambda state: True)
     connect_areas(world, "Region 1A",       "Region 1C",            lambda state: True)
     connect_areas(world, "Region 1A",       "Region 1F",            lambda state: True)
-    if world.options.LogicalWallJumps.value:
+    if world.options.logical_wall_jumps.value:
         connect_areas(world, "Region 1B",   "Region 1C",            lambda state: can_dash(state, player)                           and can_press_buttons(state, world, ["R1B 4th Lowest", "R1B 5th Lowest", "R1B Map Room"]))
         connect_areas(world, "Region 1B",   "Region 1E",            lambda state: can_dash(state, player)                           and defeated_runic_construct(state, player))
         connect_areas(world, "Region 1C",   "Region 1B",            lambda state: can_dash(state, player))
@@ -27,7 +27,7 @@ def connect_entrances(world: "GlyphsWorld"):
     else:
         connect_areas(world, "Region 1B",   "Region 1C",            lambda state: can_dash(state, player)                           and can_press_buttons(state, world, ["R1B Lowest", "R1B 3rd Lowest", "R1B 4th Lowest", "R1B 5th Lowest", "R1B 6th Lowest", "R1B Map Room"]))
         connect_areas(world, "Region 1C",   "Region 1D",            lambda state: can_press_buttons(state, world, ["R1C First", "R1C Second"]))
-    if world.options.FlowerPuzzleSkips.value:
+    if world.options.flower_puzzle_skips.value:
         world.multiworld.register_indirect_condition(world.get_region("Region 1E"),
             connect_areas(world, "Region 1D", "Region 1B",          lambda state: can_press_buttons(state, world, ["R1B Save"])     and flower_puzzle_completion(state, world, 1))
         )
@@ -36,7 +36,7 @@ def connect_entrances(world: "GlyphsWorld"):
     connect_areas(world, "Region 1E",       "Region 1D",            lambda state: can_dash(state, player))
     connect_areas(world, "Region 1F",       "Region 1A",            lambda state: can_dash(state, player))
     connect_areas(world, "Region 1F",       "Region 1C",            lambda state: True)
-    if world.options.LogicalWallJumps.value:
+    if world.options.logical_wall_jumps.value:
         connect_areas(world, "Region 1F",   "Region 2A",            lambda state: can_dash(state, player))
     else:
         connect_areas(world, "Region 1F",   "Region 2A",            lambda state: can_dash(state, player)                           and can_press_buttons(state, world, ["R1F Right"]))
@@ -59,15 +59,15 @@ def connect_entrances(world: "GlyphsWorld"):
     connect_areas(world, "Region 2F",       "Smile Shop",           lambda state: True)
     connect_areas(world, "Region 2G",       "Region 2F",            lambda state: can_dash(state, player)                           and can_press_buttons(state, world, ["R2G Hidden"]))
     connect_areas(world, "Region 2G",       "Region 2I",            lambda state: can_dash(state, player)                           and can_press_buttons(state, world, ["R2G Middle", "R2G Upper Right"]) and (can_parry(state, player) or can_press_buttons(state, world, ["R2G Upper Left", "R2G Upper Middle"])))
-    if world.options.FlowerPuzzleSkips.value:
+    if world.options.flower_puzzle_skips.value:
         world.multiworld.register_indirect_condition(world.get_region("Region 1E"),
             connect_areas(world, "Region 2G", "Region 2O",          lambda state: flower_puzzle_completion(state, world, 2))
         )
-    if world.options.LogicalWallJumps.value:
+    if world.options.logical_wall_jumps.value:
         connect_areas(world, "Region 2I",   "Region 2H",            lambda state: can_dash(state, player)                           and can_press_buttons(state, world, ["R2H Lower", "R2I Upper Left", "R2I Upper Middle", "R2I Right"]))
     else:
         connect_areas(world, "Region 2I",   "Region 2H",            lambda state: can_dash(state, player)                           and can_press_buttons(state, world, ["R2H Lower", "R2I Lower Left", "R2I Lower Middle", "R2I Upper Left", "R2I Upper Middle", "R2I Right"]))
-    if world.options.LogicalWallJumps.value:
+    if world.options.logical_wall_jumps.value:
         connect_areas(world, "Region 2I",   "Region 2J",            lambda state: can_dash(state, player))
     else:
         connect_areas(world, "Region 2I",   "Region 2J",            lambda state: can_dash(state, player)                           and can_press_buttons(state, world, ["R2I Lower Left", "R2I Lower Middle", "R2I Right"]))
@@ -84,12 +84,12 @@ def connect_entrances(world: "GlyphsWorld"):
     connect_areas(world, "Region 2P",       "Region 2Q",            lambda state: has_grapple(state, player)                        and can_press_buttons(state, world, ["R2P Left"]))
     connect_areas(world, "Region 2Q",       "Region 3A",            lambda state: True)
     connect_areas(world, "Region 2Q",       "Dark Region A",        lambda state: can_dash(state, player))
-    if world.options.FlowerPuzzleSkips.value:
+    if world.options.flower_puzzle_skips.value:
         connect_areas(world, "Region 3A",   "Region 2M",            lambda state: state.has("Solve Flower Puzzle", player))
     connect_areas(world, "Region 3A",       "Region 3B",            lambda state: can_dash(state, player)                           and has_grapple(state, player)       and can_press_buttons(state, world, ["R3A Left"]))
     connect_areas(world, "Region 3A",       "Region 3E",            lambda state: can_dash(state, player)                           and can_press_buttons(state, world, ["R3A Middle Upper", "R3A Middle Lower"]))
     connect_areas(world, "Region 3A",       "Region 3G",            lambda state: can_dash(state, player)                           and has_grapple(state, player))
-    if world.options.FlowerPuzzleSkips.value:
+    if world.options.flower_puzzle_skips.value:
         connect_areas(world, "Region 3A",   "Region 4F",            lambda state: can_press_buttons(state, world, ["R4F Save"])     and state.has("Solve Flower Puzzle", player))
     connect_areas(world, "Region 3B",       "Region 3C",            lambda state: can_dash(state, player))
     connect_areas(world, "Region 3C",       "Region 3D",            lambda state: can_dash(state, player)                           and has_grapple(state, player)       and can_press_buttons(state, world, ["R3C Left", "R3C Middle", "R3C Right", "R3C Gate Right"]))
@@ -127,7 +127,7 @@ def connect_entrances(world: "GlyphsWorld"):
             else:
                 connect_areas(world, "Region 4C", "Region 4D",      lambda state: can_dash(state, player)                           and has_grapple(state, player)       and can_press_buttons(state, world, ["R4C 1st", "R4C 2nd", "R4C 4th", "R4C 5th", "R4C 6th", "R4C 7th", "R4C 8th", "R4C 9th", "R4C 5 Parry 1", "R4C 5 Parry 2", "R4C 5 Parry 3", "R4C 5 Parry 4", "R4C 5 Parry 5", "R4C Gate Right"]))
     connect_areas(world, "Region 4D",       "Region 4E",            lambda state: can_dash(state, player)                           and can_press_buttons(state, world, ["R4E Save"]))
-    if world.options.LogicalWallJumps.value:
+    if world.options.logical_wall_jumps.value:
         if get_button_color(world, "R4D Main Route 5th") == ButtonColor.GREEN:
             connect_areas(world, "Region 4D", "Region 4G",          lambda state: can_dash(state, player)                           and has_grapple(state, player)       and can_parry(state, player)        and can_press_buttons(state, world, ["R4D Main Route 1st", "R4D Main Route 5th"]))
         else:
@@ -144,7 +144,7 @@ def connect_entrances(world: "GlyphsWorld"):
     connect_areas(world, "Smile Shop",      "Region 1C",            lambda state: True)
     connect_areas(world, "Dark Region A",   "Dark Region B",        lambda state: can_dash(state, player)                           and has_grapple(state, player)       and defeated_null(state, player)    and can_press_buttons(state, world, ["Dark 1", "Dark 2", "Dark 3", "Dark 4", "Dark 5", "Dark 6", "Dark Save"]))
     connect_areas(world, "The Between",     "Region 2B",            lambda state: can_dash(state, player))
-    if world.options.LogicalWallJumps.value:
+    if world.options.logical_wall_jumps.value:
         connect_areas(world, "The Between", "Smile Shop",           lambda state: can_dash(state, player))
     else:
         connect_areas(world, "The Between", "Smile Shop",           lambda state: can_dash(state, player)                           and has_grapple(state, player))
@@ -167,7 +167,7 @@ def set_rules(world: "GlyphsWorld"):
     # Event Locations
     construct_rule(world, "Defeat Runic Construct",                             lambda state: can_fight(state, world))
     construct_rule(world, "Stalker Sigil 1",                                    lambda state: stalker_sigils_present(state, player))
-    if world.options.LogicalWallJumps.value:
+    if world.options.logical_wall_jumps.value:
         construct_rule(world, "Serpent Lock 1",                                 lambda state: can_dash(state, player)                       and can_press_buttons(state, world, ["R2E Lower", "R2E Serpent Lock 1"]))
     else:
         construct_rule(world, "Serpent Lock 1",                                 lambda state: can_dash(state, player)                       and can_press_buttons(state, world, ["R2E Lower", "R2E Upper", "R2E Serpent Lock 1"]))
@@ -198,7 +198,7 @@ def set_rules(world: "GlyphsWorld"):
     construct_rule(world, "(R1) Sword Pedestal",                                lambda state: True)
     construct_rule(world, "(R1) Runic Construct Reward",                        lambda state: defeated_runic_construct(state, player))
     construct_rule(world, "(R1) Map Pedestal",                                  lambda state: can_dash(state, player)                   and can_press_buttons(state, world, ["R1B Map Room"]))
-    if world.options.LogicalWallJumps.value:
+    if world.options.logical_wall_jumps.value:
         if get_button_color(world, "R1B Upper Puzzle") == ButtonColor.BLACK:
             construct_rule(world, "(R1) Silver Shard Puzzle 1 - Map",           lambda state: can_dash(state, player)                   and can_press_buttons(state, world, ["R1B 4th Lowest", "R1B 5th Lowest", "R1B Upper Puzzle"]))
         else:
@@ -211,7 +211,7 @@ def set_rules(world: "GlyphsWorld"):
     construct_rule(world, "(R1) Silver Shard Puzzle 2 - Grapple",               lambda state: can_dash(state, player)                   and has_grapple(state, player))
     construct_rule(world, "(R1) Silver Shard Puzzle 3 - Spike Tunnel",          lambda state: can_dash(state, player))
     construct_rule(world, "(R1) Smile Token Puzzle 1 - Hidden Bounce Pad",      lambda state: can_dash(state, player)                   and has_grapple(state, player))
-    if world.options.LogicalWallJumps.value:
+    if world.options.logical_wall_jumps.value:
         construct_rule(world, "(R1) Smile Token Puzzle 9 - Moving Platforms",   lambda state: can_dash(state, player))
     else:
         construct_rule(world, "(R1) Smile Token Puzzle 9 - Moving Platforms",   lambda state: can_dash(state, player)                   and can_press_buttons(state, world, ["R1B Lower Puzzle", "R1B Lowest"]))
@@ -228,7 +228,7 @@ def set_rules(world: "GlyphsWorld"):
     else:
         construct_rule(world, "(R2S2) Silver Shard Puzzle 7 - Timed",           lambda state: can_dash(state, player)                   and (can_parry(state, player) or can_press_buttons(state, world, ["R2G Upper Left", "R2G Upper Middle"])) and can_press_buttons(state, world, ["R2G Middle", "R2G Moving Platform"]))
     construct_rule(world, "(R2) Silver Shard Puzzle 8 - Avoid Respawn",         lambda state: can_dash(state, player)                   and has_grapple(state, player) and can_press_buttons(state, world, ["R2P Puzzle"]))
-    if world.options.DashPuzzlesSolved.value:
+    if world.options.dash_puzzles_solved.value:
         construct_rule(world, "(R2) Silver Shard Puzzle 9 - Color Dash Puzzle", lambda state: can_dash(state, player))
     else:
         construct_rule(world, "(R2) Silver Shard Puzzle 9 - Color Dash Puzzle", lambda state: can_dash(state, player)                   and state.can_reach_region("Region 1A", player))
@@ -243,7 +243,7 @@ def set_rules(world: "GlyphsWorld"):
     construct_rule(world, "(R2S1) Near Shooters Pickup",                        lambda state: can_dash(state, player)                   and can_press_buttons(state, world, ["R2E Lower"]))
     construct_rule(world, "(R2S3) Collapsed Tunnel Pickup",                     lambda state: True)
     construct_rule(world, "(R2) Nest Room Pickup",                              lambda state: can_dash(state, player))
-    if world.options.LogicalWallJumps.value:
+    if world.options.logical_wall_jumps.value:
         construct_rule(world, "(R2) Serpent Boss Room Pickup",                  lambda state: can_dash(state, player))
     else:
         construct_rule(world, "(R2) Serpent Boss Room Pickup",                  lambda state: can_dash(state, player)                   and state.can_reach_region("Region 2N", player)             and can_press_buttons(state, world, ["R2N Chase 1", "R2N Chase 2"]) and defeated_gilded_serpent(state, player))
@@ -252,7 +252,7 @@ def set_rules(world: "GlyphsWorld"):
     construct_rule(world, "(R2) George Reward 1",                               lambda state: can_dash(state, player)                   and state.has("Seeds", player, 10))
     construct_rule(world, "(R2) George Reward 2",                               lambda state: can_dash(state, player)                   and state.has("Seeds", player, 10))
     construct_rule(world, "(R2S2) Shadow Chase Pickup",                         lambda state: can_dash(state, player)                   and has_grapple(state, player)                              and can_press_buttons(state, world, ["R2K Chase 1", "R2K Chase 2", "R2K Chase 3", "R2K Chase 4", "R2K Chase 5"]))
-    if world.options.DashPuzzlesSolved.value:
+    if world.options.dash_puzzles_solved.value:
         construct_rule(world, "(R2S2) Master Puzzle 1 - Map",                   lambda state: can_dash(state, player)                   and state.has("Silver Shard", player, 15))
     else:
         construct_rule(world, "(R2S2) Master Puzzle 1 - Map",                   lambda state: can_dash(state, player)                   and state.has("Silver Shard", player, 15)                   and can_access_all_silver_shards(state, world))
@@ -264,7 +264,7 @@ def set_rules(world: "GlyphsWorld"):
     construct_rule(world, "(R3) Red Stone Trial",                               lambda state: can_fight(state, world)                   and can_dash(state, player))
     construct_rule(world, "(R3) Silver Shard Puzzle 10 - Mirror",               lambda state: can_dash(state, player)                   and has_grapple(state, player)                      and can_press_buttons(state, world, ["R3A Mirror Green", "R3A Mirror Blue"]))
     construct_rule(world, "(R3) Silver Shard Puzzle 11 - No Dash",              lambda state: can_dash(state, player))
-    if world.options.DashPuzzlesSolved.value:
+    if world.options.dash_puzzles_solved.value:
         construct_rule(world, "(R3) Silver Shard Puzzle 12 - QR",               lambda state: can_dash(state, player))
     else:
         construct_rule(world, "(R3) Silver Shard Puzzle 12 - QR",               lambda state: can_dash(state, player)                   and can_press_buttons(state, world, ["R3E QR Upper Left", "R3E QR Upper Right", "R3E QR Lower Left", "R3E QR Lower Right"]))
@@ -345,7 +345,7 @@ def set_rules(world: "GlyphsWorld"):
     construct_rule(world, "(Void 3) Preminition Reward",                        lambda state: True)
 
     # Randomized Buttons
-    if world.options.ButtonSanity.value:
+    if world.options.button_sanity.value:
         set_button_rule(world, "R1A Save",              lambda state: can_press_buttons(state, world, ["R1A Save"]))
         set_button_rule(world, "R1B Lowest",            lambda state: can_press_buttons(state, world, ["R1B Lowest"]))
         set_button_rule(world, "R1B 2nd Lowest",        lambda state: can_press_buttons(state, world, ["R1B Lowest", "R1B 2nd Lowest"])                                                                             and can_dash(state, player))
@@ -353,7 +353,7 @@ def set_rules(world: "GlyphsWorld"):
         set_button_rule(world, "R1B 4th Lowest",        lambda state: can_press_buttons(state, world, ["R1B Lowest", "R1B 3rd Lowest", "R1B 4th Lowest"])                                                           and can_dash(state, player))
         set_button_rule(world, "R1B 5th Lowest",        lambda state: can_press_buttons(state, world, ["R1B Lowest", "R1B 3rd Lowest", "R1B 4th Lowest", "R1B 5th Lowest"])                                         and can_dash(state, player))
         set_button_rule(world, "R1B 6th Lowest",        lambda state: can_press_buttons(state, world, ["R1B Lowest", "R1B 3rd Lowest", "R1B 4th Lowest", "R1B 5th Lowest", "R1B 6th Lowest"])                       and can_dash(state, player))
-        if world.options.LogicalWallJumps.value:
+        if world.options.logical_wall_jumps.value:
             set_button_rule(world, "R1B 7th Lowest",    lambda state: can_press_buttons(state, world, ["R1B Lowest", "R1B 3rd Lowest", "R1B 4th Lowest", "R1B 5th Lowest", "R1B 7th Lowest"])                       and can_dash(state, player))
             set_button_rule(world, "R1B Map Room",      lambda state: can_press_buttons(state, world, ["R1B Lowest", "R1B 3rd Lowest", "R1B 4th Lowest", "R1B 5th Lowest", "R1B 7th Lowest", "R1B Map Room"])       and can_dash(state, player))
             set_button_rule(world, "R1B Upper Puzzle",  lambda state: can_press_buttons(state, world, ["R1B Lowest", "R1B 3rd Lowest", "R1B 4th Lowest", "R1B 5th Lowest", "R1B 7th Lowest", "R1B Upper Puzzle"])   and can_dash(state, player))
@@ -607,17 +607,17 @@ def set_rules(world: "GlyphsWorld"):
 
     # Victory condition rule!
     victory: Callable[[CollectionState], bool] = lambda state: False
-    if options.Goal.value == options.Goal.option_false_ending:
+    if options.goal.value == options.goal.option_false_ending:
         victory = lambda state: state.has("False Ending", player)
-    elif options.Goal.value == options.Goal.option_good_ending:
+    elif options.goal.value == options.goal.option_good_ending:
         victory = lambda state: state.has("Good Ending", player)
-    elif options.Goal.value == options.Goal.option_true_ending:
+    elif options.goal.value == options.goal.option_true_ending:
         victory = lambda state: state.has("True Ending", player)
-    elif options.Goal.value == options.Goal.option_all_star_endings:
+    elif options.goal.value == options.goal.option_all_star_endings:
         victory = lambda state: state.has("Perfect Clarity", player) and state.has("Smilemask Ending", player) and state.has("Omnipotence Ending", player)
-    elif options.Goal.value == options.Goal.option_epilogue:
+    elif options.goal.value == options.goal.option_epilogue:
         victory = lambda state: state.has("Epilogue Ending", player)
-    elif options.Goal.value == options.Goal.option_all_endings:
+    elif options.goal.value == options.goal.option_all_endings:
         victory = lambda state: state.has("False Ending", player) and state.has("Good Ending", player) and state.has("True Ending", player) and state.has("Perfect Clarity", player) and state.has("Smilemask Ending", player) and state.has("Omnipotence Ending", player) and state.has("Epilogue Ending", player)
     world.multiworld.completion_condition[player] = victory
 

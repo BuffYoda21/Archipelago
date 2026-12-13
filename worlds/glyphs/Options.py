@@ -273,39 +273,39 @@ class WraithGlyphstoneCount(Range):
 @dataclass
 class GlyphsOptions(PerGameCommonOptions):
     # Game Options
-    Goal:                       Goal
-    StartingSword:              StartingSword
-    StartingDash:               StartingDash
-    DeathLink:                  DeathLink
+    goal:                       Goal
+    starting_sword:             StartingSword
+    starting_dash:              StartingDash
+    death_link:                 DeathLink
 
     # Randomization Options
-  # RandomizeWorldSpawn:        RandomizeWorldSpawn
-    RandomShopPrices:           RandomShopPrices
-    RandomButtonColorPercent:   RandomButtonColorPercent
-    ExcludeBlack:               ExcludeBlack
-    ButtonSanity:               ButtonSanity
-    ButtonShardPercent:         ButtonShardPercent
-    ShardBundleMinSize:         ShardBundleMinSize
-    ShardBundleMaxSize:         ShardBundleMaxSize
-    EnableTraps:                EnableTraps
-    TrapTypes:                  TrapTypes
-    HatShuffle:                 HatShuffle
+  # randomize_world_spawn:      RandomizeWorldSpawn
+    random_shop_prices:         RandomShopPrices
+    random_button_color_percent:RandomButtonColorPercent
+    exclude_black:              ExcludeBlack
+    button_sanity:              ButtonSanity
+    button_shard_percent:       ButtonShardPercent
+    shard_bundle_min_size:      ShardBundleMinSize
+    shard_bundle_max_size:      ShardBundleMaxSize
+    enable_traps:               EnableTraps
+    trap_types:                 TrapTypes
+    hat_shuffle:                HatShuffle
 
     # Logical Options
-    SwordlessCombat:            SwordlessCombat
-    DashPuzzlesSolved:          DashPuzzlesSolved
-    LogicalWallJumps:           LogicalWallJumps
-  # LogicalWallJumpChains:      LogicalWallJumpChains
-    FlowerPuzzleSkips:          FlowerPuzzleSkips
+    swordless_combat:           SwordlessCombat
+    dash_puzzles_solved:        DashPuzzlesSolved
+    logical_wall_jumps:         LogicalWallJumps
+  # logical_wall_jump_chains:   LogicalWallJumpChains
+    flower_puzzle_skips:        FlowerPuzzleSkips
 
     # Open Settings
-    WizardRequirements:         WizardRequirements
-    WraithRequirements:         WraithRequirements
-    WraithSilverCount:          WraithSilverCount
-    WraithGoldCount:            WraithGoldCount
-    WraithSmileCount:           WraithSmileCount
-    WraithRuneCount:            WraithRuneCount
-    WraithGlyphstoneCount:      WraithGlyphstoneCount
+    wizard_requirements:        WizardRequirements
+    wraith_requirements:        WraithRequirements
+    wraith_silver_count:        WraithSilverCount
+    wraith_gold_count:          WraithGoldCount
+    wraith_smile_count:         WraithSmileCount
+    wraith_rune_count:          WraithRuneCount
+    wraith_glyphstone_count:    WraithGlyphstoneCount
 
 option_groups = [
     OptionGroup(

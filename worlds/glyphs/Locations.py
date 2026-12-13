@@ -21,7 +21,7 @@ def get_location_names() -> Dict[str, int]:
 
 def is_valid_location(world: "GlyphsWorld", name) -> bool:
     if name in buttonsanity_locations:
-        if world.options.ButtonSanity.value:
+        if world.options.button_sanity.value:
             return True
         return False
     return True
