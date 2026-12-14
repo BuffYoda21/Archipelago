@@ -8,7 +8,7 @@ if TYPE_CHECKING:
 
 def get_shop_prices(world: "GlyphsWorld") -> list[int]:
     if not hasattr(world, "shop_prices"):
-        if world.options.RandomShopPrices.value:
+        if world.options.random_shop_prices.value:
             divisions = sorted(world.random.sample(range(1, 10), 3))
             divisions = [0] + divisions + [10]
             world.shop_prices = [divisions[i+1] - divisions[i] for i in range(4)]

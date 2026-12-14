@@ -1,14 +1,6 @@
-from typing import List, Dict, Any
 from dataclasses import dataclass
 from worlds.AutoWorld import PerGameCommonOptions
 from Options import Choice, DeathLink, OptionGroup, OptionSet, Toggle, Range
-
-def create_option_groups() -> List[OptionGroup]:
-    option_group_list: List[OptionGroup] = []
-    for name, options in glyphs_option_groups.items():
-        option_group_list.append(OptionGroup(name=name, options=options))
-
-    return option_group_list
 
 
 
@@ -19,12 +11,12 @@ class Goal(Choice):
     Note: This option does not affect location/item pools so you still may have to complete more of the game than you would think.
     """
     display_name = "Completion Requirements"
-    option_false_ending = 1
-    option_good_ending = 2
-    option_true_ending = 3
-    option_all_star_endings = 4
-    option_epilogue = 5
-    option_all_endings = 6
+    option_false_ending = 0
+    option_good_ending = 1
+    option_true_ending = 2
+    option_all_star_endings = 3
+    option_epilogue = 4
+    option_all_endings = 5
     default = option_true_ending
 
 class StartingSword(Toggle):
@@ -41,63 +33,16 @@ class StartingDash(Toggle):
     display_name = "Starting Dash"
     default = False
 
-## Cool idea but practically not great
-# class GenericParries(Toggle):
-#     """
-#     Allows normal damaging bullets to be parried.
-#     Parried bullets are 3x more powerful and move faster than normal.
-#     """
-#     display_name = "Generic Parries"
-#     default = False
-
-## Still coming soon. Just disabled since it isn't implemented yet
-# class Multiplayer(Toggle):
-#     """
-#     Enables multiplayer with other glyphs players in the multiworld that have this option enabled
-#     """
-#     display_name = "Multiplayer"
-#     default = False
-
 
 
 # Randomization Options
-## To be implemented when save button randomization is implemented
+## Possible future addition
 # class RandomizeWorldSpawn(Toggle):
 #     """
 #     Shuffles what save button you start on.
 #     If false, you will start at the standard spawn point.
 #     """
 #     display_name = "Randomize World Spawn"
-
-## Ending selection should already filter down locations its self
-# class LocationPool(Choice):
-#     """
-#     Determines what locations will be shuffled in the world.
-#     False Ending: Includes all locations relevent to the false ending
-#     Good Ending: Includes all locations relevent to the good ending
-#     Full Tomb: Like Good Ending but includes the between and master puzzles in the pool
-#     Outer Void: Includes Full Tomb and Outer Void locations
-#     """
-#     display_name = "Location Pool"
-#     option_false_ending = 1
-#     option_good_ending = 2
-#     option_full_tomb = 3
-#     option_outer_void = 4
-#     default = option_false_ending
-
-# class HatLocations(Toggle):
-#     """
-#     Adds hat puzzles to the location pool.
-#     If false, all hat puzzles will yield junk items.
-#     """
-#     display_name = "Include Hat Puzzles"
-
-# class Shopsanity(Toggle):
-#     """
-#     Shuffles smile shop items into the pool.
-#     Also removes the refund button (spend wisely).
-#     """
-#     display_name = "Shopsanity"
 
 class RandomShopPrices(Toggle):
     """
@@ -141,6 +86,26 @@ class ButtonShardPercent(Range):
     range_end = 100
     default = 0
 
+class ShardBundleMinSize(Range):
+    """
+    Minimum number of shards to include in a shard bundle.
+    Bundles of size 1 will be treated as a single shard instead of a bundle.
+    """
+    display_name = "Shard Bundle Minimum Size"
+    range_start = 1
+    range_end = 50
+    default = 1
+
+class ShardBundleMaxSize(Range):
+    """
+    Maximum number of shards to include in a shard bundle.
+    Bundles of size 1 will be treated as a single shard instead of a bundle.
+    """
+    display_name = "Shard Bundle Maximum Size"
+    range_start = 1
+    range_end = 50
+    default = 1
+
 class EnableTraps(Toggle):
     """
     Adds traps to the itempool
@@ -153,10 +118,10 @@ class TrapTypes(OptionSet):
     Determines what kinds of traps will be added to the item pool
     Valid Keys:
     Momentum Trap: Launches the player at a random angle
-    John Trap: Spawns John for 1 minute
-    Slow Trap: Slows the player down for a short period of time
-    Screen Flip Trap: Flips the player's screen for a short period of time
-    Dash Trap: Slows the player's dash for a short period of time
+    John Trap: Spawns John for 30 seconds
+    Slow Trap: Slows the player down for 30 seconds
+    Screen Flip Trap: Flips the player's screen for 30 seconds
+    Dash Trap: Slows the player's dash for 30 seconds
     """
     display_name = "Trap Types"
     valid_keys = {
@@ -194,30 +159,12 @@ class SwordlessCombat(Toggle):
     display_name = "Swordless Combat"
     default = False
 
-## Doesnt actually seem very practical/fun
-# class BulletCombat(Toggle):
-#     """
-#     Considers defeating bosses with only parried projectiles in logic.
-#     Does nothing if Swordless Combat is not enabled.
-#     If Generic Parries is enabled, also includes relevant bosses.
-#     """
-#     display_name = "Parry Combat"
-#     default = False
-
 class DashPuzzlesSolved(Toggle):
     """
     Logic assumes you already have the answer to all the puzzles in the game written down somewhere.
     """
     display_name = "Assume Puzzles Solved"
     default = False
-
-## Actually might be alot harder to implement than I thought
-# class MultiplayerCheese(Toggle):
-#     """
-#     Considers skips made possible by multiplayer in logic.
-#     Does nothing if multiplayer is not enabled or if there are no other players to connect to.
-#     """
-#     display_name = "Multiplayer Cheeses in Logic"
 
 class LogicalWallJumps(Toggle):
     """
@@ -226,7 +173,7 @@ class LogicalWallJumps(Toggle):
     display_name = "Wall Jumps in Logic"
     default = False
 
-## Logically will never be needed
+## Very niche and if it ever ends up being logically relevant, it will probably just be out of logic anyway
 # class LogicalWallJumpChains(Toggle):
 #    """
 #    Considers skips that require multiple consecutive wall jumps (2-3) in logic.
@@ -326,46 +273,84 @@ class WraithGlyphstoneCount(Range):
 @dataclass
 class GlyphsOptions(PerGameCommonOptions):
     # Game Options
-    Goal:                       Goal
-    StartingSword:              StartingSword
-    StartingDash:               StartingDash
-  # GenericParries:             GenericParries
-  # Multiplayer:                Multiplayer
-    DeathLink:                  DeathLink
+    goal:                       Goal
+    starting_sword:             StartingSword
+    starting_dash:              StartingDash
+    death_link:                 DeathLink
 
     # Randomization Options
-  # LocationPool:               LocationPool
-  # HatLocations:               HatLocations
-  # Shopsanity:                 Shopsanity
-    RandomShopPrices:           RandomShopPrices
-    RandomButtonColorPercent:   RandomButtonColorPercent
-    ExcludeBlack:               ExcludeBlack
-    ButtonSanity:               ButtonSanity
-    ButtonShardPercent:         ButtonShardPercent
-    EnableTraps:                EnableTraps
-    TrapTypes:                  TrapTypes
-    HatShuffle:                 HatShuffle
+  # randomize_world_spawn:      RandomizeWorldSpawn
+    random_shop_prices:         RandomShopPrices
+    random_button_color_percent:RandomButtonColorPercent
+    exclude_black:              ExcludeBlack
+    button_sanity:              ButtonSanity
+    button_shard_percent:       ButtonShardPercent
+    shard_bundle_min_size:      ShardBundleMinSize
+    shard_bundle_max_size:      ShardBundleMaxSize
+    enable_traps:               EnableTraps
+    trap_types:                 TrapTypes
+    hat_shuffle:                HatShuffle
 
     # Logical Options
-    SwordlessCombat:            SwordlessCombat
-  # BulletCombat:               BulletCombat
-    DashPuzzlesSolved:          DashPuzzlesSolved
-    LogicalWallJumps:           LogicalWallJumps
-  # LogicalWallJumpChains:      LogicalWallJumpChains
-    FlowerPuzzleSkips:          FlowerPuzzleSkips
+    swordless_combat:           SwordlessCombat
+    dash_puzzles_solved:        DashPuzzlesSolved
+    logical_wall_jumps:         LogicalWallJumps
+  # logical_wall_jump_chains:   LogicalWallJumpChains
+    flower_puzzle_skips:        FlowerPuzzleSkips
 
     # Open Settings
-    WizardRequirements:         WizardRequirements
-    WraithRequirements:         WraithRequirements
-    WraithSilverCount:          WraithSilverCount
-    WraithGoldCount:            WraithGoldCount
-    WraithSmileCount:           WraithSmileCount
-    WraithRuneCount:            WraithRuneCount
-    WraithGlyphstoneCount:      WraithGlyphstoneCount
+    wizard_requirements:        WizardRequirements
+    wraith_requirements:        WraithRequirements
+    wraith_silver_count:        WraithSilverCount
+    wraith_gold_count:          WraithGoldCount
+    wraith_smile_count:         WraithSmileCount
+    wraith_rune_count:          WraithRuneCount
+    wraith_glyphstone_count:    WraithGlyphstoneCount
 
-glyphs_option_groups: Dict[str, List[Any]] = {
-    "Game Options": [Goal, StartingSword, StartingDash, DeathLink],
-    "Randomization Options": [RandomShopPrices, RandomButtonColorPercent, ExcludeBlack, ButtonSanity, ButtonShardPercent, EnableTraps, TrapTypes, HatShuffle],
-    "Logical Options": [SwordlessCombat, DashPuzzlesSolved, LogicalWallJumps, FlowerPuzzleSkips],
-    "Open Settings": [WizardRequirements, WraithRequirements, WraithSilverCount, WraithGoldCount, WraithSmileCount, WraithRuneCount, WraithGlyphstoneCount],
-}
+option_groups = [
+    OptionGroup(
+        "Game Options",
+        [
+            Goal,
+            StartingSword,
+            StartingDash,
+            DeathLink,
+        ]
+    ),
+    OptionGroup(
+        "Randomization Options",
+        [
+            RandomShopPrices,
+            RandomButtonColorPercent,
+            ExcludeBlack,
+            ButtonSanity,
+            ButtonShardPercent,
+            ShardBundleMinSize,
+            ShardBundleMaxSize,
+            EnableTraps,
+            TrapTypes,
+            HatShuffle,
+        ]
+    ),
+    OptionGroup(
+        "Logical Options",
+        [
+            SwordlessCombat,
+            DashPuzzlesSolved,
+            LogicalWallJumps,
+            FlowerPuzzleSkips,
+        ]
+    ),
+    OptionGroup(
+        "Open Settings",
+        [
+            WizardRequirements,
+            WraithRequirements,
+            WraithSilverCount,
+            WraithGoldCount,
+            WraithSmileCount,
+            WraithRuneCount,
+            WraithGlyphstoneCount,
+        ]
+    ),
+]

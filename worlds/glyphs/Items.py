@@ -1,6 +1,6 @@
 from BaseClasses import Item, ItemClassification
-from .Buttons import get_broken_buttons, get_shard_name
-from .Types import ItemData, GlyphsItem
+from .Buttons import get_broken_button_ids, get_broken_buttons, get_shard_name, glyphs_buttons
+from .Types import ItemData, GlyphsItem, ShardBundleData
 from .Locations import get_total_locations
 from typing import List, Dict, TYPE_CHECKING
 
@@ -20,7 +20,7 @@ def create_itempool(world: "GlyphsWorld") -> List[Item]:
     
     world.items.pop("Map")
 
-    if world.options.StartingSword.value:
+    if world.options.starting_sword.value:
         sword = world.items["Progressive Sword"]
         assert sword.count is not None
 
@@ -30,7 +30,7 @@ def create_itempool(world: "GlyphsWorld") -> List[Item]:
             sword.count - 1
         )
 
-    if world.options.StartingDash.value:
+    if world.options.starting_dash.value:
         dash = world.items["Progressive Dash Orb"]
         assert dash.count is not None
 
@@ -44,13 +44,39 @@ def create_itempool(world: "GlyphsWorld") -> List[Item]:
         for _ in range(item_data.count or 1):
             itempool.append(create_item(world, item_name))
 
-    if world.options.HatShuffle.value:
+    if world.options.hat_shuffle.value:
         for item_name, item_data in hats.items():
             for _ in range(item_data.count or 1):
                 itempool.append(create_item(world, item_name))
-    
-    for button in get_broken_buttons(world):
-        itempool.append(create_item(world, get_shard_name(world, button)))
+
+    if world.options.shard_bundle_max_size.value == 1:
+        for button in get_broken_buttons(world):
+            itempool.append(create_item(world, get_shard_name(world, button)))
+    else:
+        if not world.is_ut:
+            remaining = get_broken_buttons(world)
+            while len(remaining) > 0:
+                size = min(world.random.randint(world.options.shard_bundle_min_size.value, world.options.shard_bundle_max_size.value), len(remaining))
+                shards: list[int] = []
+                for _ in range(size):
+                    selected = world.random.choice(remaining)
+                    shards.append(world.buttons[selected].id)
+                    remaining.remove(selected)
+                if len(shards) == 1:
+                    itempool.append(create_item(world, "Button Shard " + str(shards[0])))
+                else:
+                    world.shard_bundles.append(ShardBundleData(shards))
+        else:
+            remaining = get_broken_button_ids(world)
+            for bundle in world.shard_bundles:
+                for shard in bundle.shards:
+                    remaining.remove(shard)
+            for shard in remaining:
+                itempool.append(create_item(world, "Button Shard " + str(shard)))
+        i = 1
+        for _ in world.shard_bundles:
+            itempool.append(create_item(world, "Shard Bundle " + str(i)))
+            i += 1
         
     place_event_items(world)
     place_goals(world)
@@ -124,19 +150,19 @@ def create_junk_items(world: "GlyphsWorld", count: int) -> List[Item]:
 
         elif ic == ItemClassification.trap:
             trap_list[name] = 0
-            if name == "John Trap" and "John Trap" in world.options.TrapTypes.value:
+            if name == "John Trap" and "John Trap" in world.options.trap_types.value:
                 trap_list[name] = 10
-            elif name == "Momentum Trap" and "Momentum Trap" in world.options.TrapTypes.value:
+            elif name == "Momentum Trap" and "Momentum Trap" in world.options.trap_types.value:
                 trap_list[name] = 40
-            elif name == "Slow Trap" and "Slow Trap" in world.options.TrapTypes.value:
+            elif name == "Slow Trap" and "Slow Trap" in world.options.trap_types.value:
                 trap_list[name] = 30
-            elif name == "Screen Flip Trap" and "Screen Flip Trap" in world.options.TrapTypes.value:
+            elif name == "Screen Flip Trap" and "Screen Flip Trap" in world.options.trap_types.value:
                 trap_list[name] = 20
-            elif name == "Dash Trap" and "Dash Trap" in world.options.TrapTypes.value:
+            elif name == "Dash Trap" and "Dash Trap" in world.options.trap_types.value:
                 trap_list[name] = 30
                 
     for i in range(count):
-        if not world.options.EnableTraps.value or not world.options.TrapTypes.value:
+        if not world.options.enable_traps.value or not world.options.trap_types.value:
             junk_pool.append(world.create_item(
                 world.random.choices(list(junk_list.keys()), weights=list(junk_list.values()), k=1)[0]))
             continue
@@ -202,6 +228,14 @@ button_shards = {
         ItemClassification.progression_deprioritized_skip_balancing,
     )
     for shard in range(228)
+}
+
+shard_bundles = {
+    f"Shard Bundle {shard}": ItemData(
+        shard + 20000,
+        ItemClassification.progression_deprioritized_skip_balancing,
+    )
+    for shard in range((len(glyphs_buttons) + 1) // 2)
 }
 
 event_items = {
@@ -298,4 +332,5 @@ item_table = {
     **glyphs_regions,
     **junk_items,
     **button_shards,
+    **shard_bundles,
 }
