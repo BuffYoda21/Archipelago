@@ -48,7 +48,7 @@ class GlyphsWorld(World):
     is_ut = False
     origin_region_name = "Menu"
 
-    # Macros to be used in Macros.py
+    # Macros to be used in logic_macros.py
     macro_init: bool
     wall_jump_rule: Callable[[CollectionState], bool]
     can_fight_rule: Callable[[CollectionState], bool]
