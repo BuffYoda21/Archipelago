@@ -86,16 +86,9 @@ class GlyphsWorld(World):
                 opt: Optional[Option] = getattr(self.options, key, None)
                 if opt is not None:
                     setattr(self.options, key, opt.from_any(value))
-
-        if self.options.shard_bundle_min_size.value > self.options.shard_bundle_max_size.value:
-            tmp = self.options.shard_bundle_min_size.value
-            self.options.shard_bundle_min_size.value = self.options.shard_bundle_max_size.value
-            self.options.shard_bundle_max_size.value = tmp
-
-        # This can be increased if the world gets less restrictive
-        # Goal is to keep failure rate <=0.1% in the fuzzer
-        if not self.options.button_sanity.value and self.options.button_shard_percent.value > 1:
-            self.options.button_shard_percent.value = 1
+        
+        if not self.is_ut:
+            self.validate_options()
 
         self.multiworld.push_precollected(create_item(self, "Map"))
         # Rules will never need to explicitly check for one dash anymore but dash attack and fast dash attack
@@ -122,6 +115,27 @@ class GlyphsWorld(World):
             self.multiworld.early_items[self.player][r1_roadblock_button_1.shard_name] = 1
         if r1_roadblock_button_2.is_broken:
             self.multiworld.early_items[self.player][r1_roadblock_button_2.shard_name] = 1
+
+    def validate_options(self):
+        if self.options.shard_bundle_min_size.value > self.options.shard_bundle_max_size.value:
+            tmp = self.options.shard_bundle_min_size.value
+            self.options.shard_bundle_min_size.value = self.options.shard_bundle_max_size.value
+            self.options.shard_bundle_max_size.value = tmp
+
+        # This can be increased if the world gets less restrictive
+        # Goal is to keep failure rate <=0.1% in the fuzzer
+        if not self.options.button_sanity.value and self.options.button_shard_percent.value > 1:
+            self.options.button_shard_percent.value = 1
+
+        if sum([
+                self.options.hp_refill_weight.value,
+                self.options.momentum_trap_weight.value,
+                self.options.john_trap_weight.value,
+                self.options.slow_trap_weight.value,
+                self.options.screen_flip_trap_weight.value,
+                self.options.dash_trap_weight.value,
+            ]) == 0:
+            self.options.hp_refill_weight.value = 1
     
     def set_rules(self):
         set_rules(self)
@@ -152,9 +166,13 @@ class GlyphsWorld(World):
                 "button_shard_percent":         self.options.button_shard_percent.value,
                 "shard_bundle_min_size":        self.options.shard_bundle_min_size.value,
                 "shard_bundle_max_size":        self.options.shard_bundle_max_size.value,
-                "enable_traps":                 self.options.enable_traps.value,
-                "trap_types":                   self.options.trap_types.value,
                 "hat_shuffle":                  self.options.hat_shuffle.value,
+                "hp_refill_weight":             self.options.hp_refill_weight.value,
+                "momentum_trap_weight":         self.options.momentum_trap_weight.value,
+                "john_trap_weight":             self.options.john_trap_weight.value,
+                "slow_trap_weight":             self.options.slow_trap_weight.value,
+                "screen_flip_trap_weight":      self.options.screen_flip_trap_weight.value,
+                "dash_trap_weight":             self.options.dash_trap_weight.value,
                 "swordless_combat":             self.options.swordless_combat.value,
                 "dash_puzzles_solved":          self.options.dash_puzzles_solved.value,
                 "logic_wall_jumps":             self.options.logical_wall_jumps.value,

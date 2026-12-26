@@ -8,6 +8,9 @@ if TYPE_CHECKING:
     from . import GlyphsWorld
 
 def create_itempool(world: "GlyphsWorld") -> List[Item]:
+    place_event_items(world)
+    place_goals(world)
+
     itempool: List[Item] = []
 
     world.items = {}
@@ -67,9 +70,6 @@ def create_itempool(world: "GlyphsWorld") -> List[Item]:
         for _ in world.shard_bundles:
             itempool.append(create_item(world, "Shard Bundle " + str(i)))
             i += 1
-        
-    place_event_items(world)
-    place_goals(world)
 
     total_locs = get_total_locations(world)
     num_junk_needed = total_locs - len(itempool)
@@ -110,49 +110,29 @@ def create_item(world: "GlyphsWorld", name: str) -> Item:
     return GlyphsItem(name, data.classification, data.ap_code, world.player)
 
 def create_event_item(world: "GlyphsWorld", name: str) -> Item:
-    data = item_table[name]
+    data = event_table[name]
     return GlyphsItem(name, data.classification, None, world.player)
-
 
 def create_junk_items(world: "GlyphsWorld", count: int) -> List[Item]:
     junk_pool: List[Item] = []
-    junk_list: Dict[str, int] = {}
-    trap_list: Dict[str, int] = {}
 
-    # Formatted like this so that I can add more later if needed
-    junk_weights = {
-        "HP Refill":        100,
-    }
+    items = [
+        item for item in junk_items.keys()
+    ]
 
-    for name in junk_items.keys():
-        ic = junk_items[name].classification
-        if ic == ItemClassification.filler:
-            junk_list[name] = junk_weights.get(name, 1)
+    weights = [
+        world.options.hp_refill_weight.value,
+        world.options.momentum_trap_weight.value,
+        world.options.john_trap_weight.value,
+        world.options.slow_trap_weight.value,
+        world.options.screen_flip_trap_weight.value,
+        world.options.dash_trap_weight.value,
+    ]
 
-        elif ic == ItemClassification.trap:
-            trap_list[name] = 0
-            if name == "John Trap" and "John Trap" in world.options.trap_types.value:
-                trap_list[name] = 10
-            elif name == "Momentum Trap" and "Momentum Trap" in world.options.trap_types.value:
-                trap_list[name] = 40
-            elif name == "Slow Trap" and "Slow Trap" in world.options.trap_types.value:
-                trap_list[name] = 30
-            elif name == "Screen Flip Trap" and "Screen Flip Trap" in world.options.trap_types.value:
-                trap_list[name] = 20
-            elif name == "Dash Trap" and "Dash Trap" in world.options.trap_types.value:
-                trap_list[name] = 30
-                
+    selections = world.random.choices(items, weights, k=count)
+    
     for i in range(count):
-        if not world.options.enable_traps.value or not world.options.trap_types.value:
-            junk_pool.append(world.create_item(
-                world.random.choices(list(junk_list.keys()), weights=list(junk_list.values()), k=1)[0]))
-            continue
-        if world.random.randint(1, 100) <= 70:
-            junk_pool.append(world.create_item(
-                world.random.choices(list(trap_list.keys()), weights=list(trap_list.values()), k=1)[0]))
-        else:
-            junk_pool.append(world.create_item(
-                world.random.choices(list(junk_list.keys()), weights=list(junk_list.values()), k=1)[0]))
+        junk_pool.append(create_item(world, selections[i]))
 
     return junk_pool
 
@@ -196,8 +176,8 @@ junk_items = {
     "HP Refill":                     ItemData(27,    ItemClassification.filler,                                                 0),
 
     # Traps
-    "John Trap":                     ItemData(28,    ItemClassification.trap,                                                   0),
-    "Momentum Trap":                 ItemData(29,    ItemClassification.trap,                                                   0),
+    "Momentum Trap":                 ItemData(28,    ItemClassification.trap,                                                   0),
+    "John Trap":                     ItemData(29,    ItemClassification.trap,                                                   0),
     "Slow Trap":                     ItemData(30,    ItemClassification.trap,                                                   0),
     "Screen Flip Trap":              ItemData(31,    ItemClassification.trap,                                                   0),
     "Dash Trap":                     ItemData(32,    ItemClassification.trap,                                                   0),
@@ -252,9 +232,12 @@ goal_items = {
 item_table = {
     **progression_items,
     **hats,
-    **event_items,
-    **goal_items,
     **junk_items,
     **button_shards,
     **shard_bundles,
+}
+
+event_table = {
+    **event_items,
+    **goal_items,
 }

@@ -175,5 +175,4 @@ event_locations = {
 location_table = {
     **default_locations,
     **buttonsanity_locations,
-    **event_locations,
 }

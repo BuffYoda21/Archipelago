@@ -1,6 +1,6 @@
 from BaseClasses import Region
 from .types import GlyphsLocation
-from .locations import location_table, is_valid_location
+from .locations import event_locations, location_table, is_valid_location
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -69,9 +69,15 @@ def create_region(world: "GlyphsWorld", name: str) -> Region:
             if not is_valid_location(world, key):
                 continue
             location = GlyphsLocation(world.player, key, data.ap_code, reg)
-            if data.ap_code is None:
-                location.event = True
             reg.locations.append(location)
+
+    for (key, data) in event_locations.items():
+        if data.region == name:
+            if not is_valid_location(world, key):
+                continue
+            event = GlyphsLocation(world.player, key, None, reg)
+            event.event = True
+            reg.locations.append(event)
     
     world.multiworld.regions.append(reg)
     return reg

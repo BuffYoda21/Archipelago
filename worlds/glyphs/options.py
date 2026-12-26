@@ -99,39 +99,6 @@ class ShardBundleMaxSize(Range):
     range_end = 50
     default = 1
 
-class EnableTraps(Toggle):
-    """
-    Adds traps to the itempool
-    """
-    display_name = "Enable Traps"
-    default = True
-
-class TrapTypes(OptionSet):
-    """
-    Determines what kinds of traps will be added to the item pool
-    Valid Keys:
-    Momentum Trap: Launches the player at a random angle
-    John Trap: Spawns John for 30 seconds
-    Slow Trap: Slows the player down for 30 seconds
-    Screen Flip Trap: Flips the player's screen for 30 seconds
-    Dash Trap: Slows the player's dash for 30 seconds
-    """
-    display_name = "Trap Types"
-    valid_keys = {
-        "Momentum Trap",
-        "John Trap",
-        "Slow Trap",
-        "Screen Flip Trap",
-        "Dash Trap",
-    }
-    default = {
-        "Momentum Trap",
-        "John Trap",
-        "Slow Trap",
-        "Screen Flip Trap",
-        "Dash Trap",
-    }
-
 class HatShuffle(Toggle):
     """
     Include hats in the item pool
@@ -140,6 +107,63 @@ class HatShuffle(Toggle):
     """
     display_name = "Shuffle Hats"
     default = True
+
+
+
+# Filler Options
+class HPRefillWeight(Range):
+    """
+    How likely a given junk item is to be an HP Refill
+    """
+    display_name = "HP Refill Weight"
+    range_start = 0
+    range_end = 100
+    default = 50
+
+class MomentumTrapWeight(Range):
+    """
+    How likely a given junk item is to be a Momentum Trap
+    """
+    display_name = "Momentum Trap Weight"
+    range_start = 0
+    range_end = 100
+    default = 15
+
+class JohnTrapWeight(Range):
+    """
+    How likely a given junk item is to be a John Trap
+    """
+    display_name = "John Trap Weight"
+    range_start = 0
+    range_end = 100
+    default = 5
+
+class SlowTrapWeight(Range):
+    """
+    How likely a given junk item is to be a Slow Trap
+    """
+    display_name = "Slow Trap Weight"
+    range_start = 0
+    range_end = 100
+    default = 10
+
+class ScreenFlipTrapWeight(Range):
+    """
+    How likely a given junk item is to be a Screen Flip Trap
+    """
+    display_name = "Screen Flip Trap Weight"
+    range_start = 0
+    range_end = 100
+    default = 10
+
+class DashTrapWeight(Range):
+    """
+    How likely a given junk item is to be a Dash Trap
+    """
+    display_name = "Dash Trap Weight"
+    range_start = 0
+    range_end = 100
+    default = 10
 
 
 
@@ -279,9 +303,15 @@ class GlyphsOptions(PerGameCommonOptions):
     button_shard_percent:       ButtonShardPercent
     shard_bundle_min_size:      ShardBundleMinSize
     shard_bundle_max_size:      ShardBundleMaxSize
-    enable_traps:               EnableTraps
-    trap_types:                 TrapTypes
     hat_shuffle:                HatShuffle
+
+    # Filler Options
+    hp_refill_weight:           HPRefillWeight
+    momentum_trap_weight:       MomentumTrapWeight
+    john_trap_weight:           JohnTrapWeight
+    slow_trap_weight:           SlowTrapWeight
+    screen_flip_trap_weight:    ScreenFlipTrapWeight
+    dash_trap_weight:           DashTrapWeight
 
     # Logical Options
     swordless_combat:           SwordlessCombat
@@ -318,9 +348,18 @@ option_groups = [
             ButtonShardPercent,
             ShardBundleMinSize,
             ShardBundleMaxSize,
-            EnableTraps,
-            TrapTypes,
             HatShuffle,
+        ]
+    ),
+    OptionGroup(
+        "Filler Options",
+        [
+            HPRefillWeight,
+            MomentumTrapWeight,
+            JohnTrapWeight,
+            SlowTrapWeight,
+            ScreenFlipTrapWeight,
+            DashTrapWeight,
         ]
     ),
     OptionGroup(
