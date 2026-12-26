@@ -145,7 +145,35 @@ buttonsanity_locations = {
     for key in glyphs_buttons
 }
 
+event_locations = {
+    "Defeat Runic Construct":                LocData(None, "Region 1E"),
+    "Stalker Sigil 1":                       LocData(None, "Region 1E"),
+    "Serpent Lock 1":                        LocData(None, "Region 2E"),
+    "Serpent Lock 2":                        LocData(None, "Region 2H"),
+    "Serpent Lock 3":                        LocData(None, "Region 2M"),
+    "Defeat Gilded Serpent":                 LocData(None, "Region 2N"),
+    "Stalker Sigil 2":                       LocData(None, "Region 2O"),
+    "Stalker Sigil 3":                       LocData(None, "Region 2L"),
+    "Solve Flower Puzzle":                   LocData(None, "Region 2M"),
+    "Collapse Unlock":                       LocData(None, "Region 3E"),
+    "Wizard True Defeat":                    LocData(None, "Region 3E"),
+    "Defeat Spearman":                       LocData(None, "Region 4B"),
+    "Good Ending":                           LocData(None, "Region 4J"),
+    "Last Fracture":                         LocData(None, "Region 4J"),
+    "False Ending":                          LocData(None, "Collapse"),
+    "Smilemask Ending":                      LocData(None, "Smile Shop"),
+    "Defeat Null":                           LocData(None, "Dark Region A"),
+    "Clarity":                               LocData(None, "Dark Region B"),
+    "Perfect Clarity":                       LocData(None, "Dark Region B"),
+    "Omnipotence Ending":                    LocData(None, "Act 1"),
+    "Clear Act 1":                           LocData(None, "Act 1"),
+    "Clear Act 2":                           LocData(None, "Act 2"),
+    "True Ending":                           LocData(None, "Act 3"),
+    "Epilogue Ending":                       LocData(None, "Epilogue"),
+}
+
 location_table = {
     **default_locations,
     **buttonsanity_locations,
+    **event_locations,
 }

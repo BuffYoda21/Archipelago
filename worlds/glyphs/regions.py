@@ -62,33 +62,6 @@ def create_regions(world: "GlyphsWorld"):
     create_region(world, "Act 3")
     create_region(world, "Epilogue")
 
-event_locations = {
-    "Defeat Runic Construct":                "Region 1E",
-    "Stalker Sigil 1":                       "Region 1E",
-    "Serpent Lock 1":                        "Region 2E",
-    "Serpent Lock 2":                        "Region 2H",
-    "Serpent Lock 3":                        "Region 2M",
-    "Defeat Gilded Serpent":                 "Region 2N",
-    "Stalker Sigil 2":                       "Region 2O",
-    "Stalker Sigil 3":                       "Region 2L",
-    "Solve Flower Puzzle":                   "Region 2M",
-    "Collapse Unlock":                       "Region 3E",
-    "Wizard True Defeat":                    "Region 3E",
-    "Defeat Spearman":                       "Region 4B",
-    "Good Ending":                           "Region 4J",
-    "Last Fracture":                         "Region 4J",
-    "False Ending":                          "Collapse",
-    "Smilemask Ending":                      "Smile Shop",
-    "Defeat Null":                           "Dark Region A",
-    "Clarity":                               "Dark Region B",
-    "Perfect Clarity":                       "Dark Region B",
-    "Omnipotence Ending":                    "Act 1",
-    "Clear Act 1":                           "Act 1",
-    "Clear Act 2":                           "Act 2",
-    "True Ending":                           "Act 3",
-    "Epilogue Ending":                       "Epilogue",
-}
-
 def create_region(world: "GlyphsWorld", name: str) -> Region:
     reg = Region(name, world.player, world.multiworld)
     for (key, data) in location_table.items():
@@ -96,13 +69,9 @@ def create_region(world: "GlyphsWorld", name: str) -> Region:
             if not is_valid_location(world, key):
                 continue
             location = GlyphsLocation(world.player, key, data.ap_code, reg)
+            if data.ap_code is None:
+                location.event = True
             reg.locations.append(location)
-
-    for loc_name, loc_region in event_locations.items():
-        if loc_region == name:
-            event = GlyphsLocation(world.player, loc_name, None, reg)
-            event.event = True
-            reg.locations.append(event)
     
     world.multiworld.regions.append(reg)
     return reg
