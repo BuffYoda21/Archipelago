@@ -33,7 +33,7 @@ class ButtonData:
         self.color = color
         self.isBroken = isBroken
         if validColors is None:
-            validColors = [color]
+            self.validColors = [color]
         else:
             self.validColors = validColors
         self.shardName = f"Button Shard {self.id}"
