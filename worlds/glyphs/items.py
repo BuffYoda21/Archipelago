@@ -2,7 +2,7 @@ from BaseClasses import Item, ItemClassification
 from .buttons import get_broken_button_ids, get_broken_buttons, get_shard_name, glyphs_buttons
 from .types import ItemData, GlyphsItem, ShardBundleData
 from .locations import get_total_locations
-from typing import List, Dict, TYPE_CHECKING
+from typing import List, TYPE_CHECKING
 
 if TYPE_CHECKING:
     from . import GlyphsWorld

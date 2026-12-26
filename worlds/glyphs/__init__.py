@@ -1,10 +1,10 @@
 from BaseClasses import MultiWorld, Item, Tutorial
-from Options import Option, OptionError
+from Options import Option
 from worlds.AutoWorld import World, CollectionState, WebWorld
 from typing import Any, Callable, Dict, Optional, TextIO
 
 from .shop import get_shop_prices
-from .types import ButtonData, ButtonColor, ItemData, ShardBundleData
+from .types import ButtonData, ItemData, ShardBundleData
 from .locations import get_location_names, get_total_locations
 from .items import create_item, create_itempool, item_table, hats
 from .options import GlyphsOptions, option_groups

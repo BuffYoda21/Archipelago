@@ -1,5 +1,3 @@
-from collections.abc import Callable
-
 from BaseClasses import CollectionState
 from typing import TYPE_CHECKING
 

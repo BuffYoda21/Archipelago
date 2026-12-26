@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 from worlds.AutoWorld import PerGameCommonOptions
-from Options import Choice, DeathLink, OptionGroup, OptionSet, Toggle, Range
+from Options import Choice, DeathLink, OptionGroup, Toggle, Range
 
 
 
