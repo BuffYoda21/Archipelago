@@ -9,58 +9,8 @@ if TYPE_CHECKING:
 # reference map here: https://docs.google.com/drawings/d/11DQQVcq0GAYjFShZs-McEZkcpY2-PP28NdRyncZrORw/edit?usp=sharing
 # note: regions listed here are only for generation, vanilla region names will be listed for the user
 def create_regions(world: "GlyphsWorld"):
-    create_region(world, "Menu")
-    create_region(world, "Region 1A")
-    create_region(world, "Region 1B")
-    create_region(world, "Region 1C")
-    create_region(world, "Region 1D")
-    create_region(world, "Region 1E")
-    create_region(world, "Region 1F")
-    create_region(world, "Region 2A")
-    create_region(world, "Region 2B")
-    create_region(world, "Region 2C")
-    create_region(world, "Region 2D")
-    create_region(world, "Region 2E")
-    create_region(world, "Region 2F")
-    create_region(world, "Region 2G")
-    create_region(world, "Region 2H")
-    create_region(world, "Region 2I")
-    create_region(world, "Region 2J")
-    create_region(world, "Region 2K")
-    create_region(world, "Region 2L")
-    create_region(world, "Region 2M")
-    create_region(world, "Region 2N")
-    create_region(world, "Region 2O")
-    create_region(world, "Region 2P")
-    create_region(world, "Region 2Q")
-    create_region(world, "Region 3A")
-    create_region(world, "Region 3B")
-    create_region(world, "Region 3C")
-    create_region(world, "Region 3D")
-    create_region(world, "Region 3E")
-    create_region(world, "Region 3F")
-    create_region(world, "Region 3G")
-    create_region(world, "Region 3H")
-    create_region(world, "Region 3I")
-    create_region(world, "Region 4A")
-    create_region(world, "Region 4B")
-    create_region(world, "Region 4C")
-    create_region(world, "Region 4D")
-    create_region(world, "Region 4E")
-    create_region(world, "Region 4F")
-    create_region(world, "Region 4G")
-    create_region(world, "Region 4H")
-    create_region(world, "Region 4I")
-    create_region(world, "Region 4J")
-    create_region(world, "Collapse")
-    create_region(world, "Smile Shop")
-    create_region(world, "Dark Region A")
-    create_region(world, "Dark Region B")
-    create_region(world, "The Between")
-    create_region(world, "Act 1")
-    create_region(world, "Act 2")
-    create_region(world, "Act 3")
-    create_region(world, "Epilogue")
+    for reg in region_table:
+        create_region(world, reg)
 
 def create_region(world: "GlyphsWorld", name: str) -> Region:
     reg = Region(name, world.player, world.multiworld)
@@ -81,3 +31,58 @@ def create_region(world: "GlyphsWorld", name: str) -> Region:
     
     world.multiworld.regions.append(reg)
     return reg
+
+region_table = {
+    "Menu",
+    "Region 1A",
+    "Region 1B",
+    "Region 1C",
+    "Region 1D",
+    "Region 1E",
+    "Region 1F",
+    "Region 2A",
+    "Region 2B",
+    "Region 2C",
+    "Region 2D",
+    "Region 2E",
+    "Region 2F",
+    "Region 2G",
+    "Region 2H",
+    "Region 2I",
+    "Region 2J",
+    "Region 2K",
+    "Region 2L",
+    "Region 2M",
+    "Region 2N",
+    "Region 2O",
+    "Region 2P",
+    "Region 2Q",
+    "Region 3A",
+    "Region 3B",
+    "Region 3C",
+    "Region 3D",
+    "Region 3E",
+    "Region 3F",
+    "Region 3G",
+    "Region 3H",
+    "Region 3I",
+    "Region 4A",
+    "Region 4B",
+    "Region 4C",
+    "Region 4D",
+    "Region 4E",
+    "Region 4F",
+    "Region 4G",
+    "Region 4H",
+    "Region 4I",
+    "Region 4J",
+    "Collapse",
+    "Smile Shop",
+    "Dark Region A",
+    "Dark Region B",
+    "The Between",
+    "Act 1",
+    "Act 2",
+    "Act 3",
+    "Epilogue",
+}
