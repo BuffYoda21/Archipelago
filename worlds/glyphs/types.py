@@ -27,20 +27,20 @@ class ButtonColor(IntEnum):
         BLACK = 5
 
 class ButtonData:
-    def __init__(self, id: int, region: str, color: ButtonColor, validColors: Optional[list[ButtonColor]] = None, isBroken: bool = False):
+    def __init__(self, id: int, region: str, color: ButtonColor, valid_colors: Optional[list[ButtonColor]] = None, is_broken: bool = False):
         self.id = id
         self.region = region
         self.color = color
-        self.isBroken = isBroken
-        if validColors is None:
-            self.validColors = [color]
+        self.is_broken = is_broken
+        if valid_colors is None:
+            self.valid_colors = [color]
         else:
-            self.validColors = validColors
-        self.shardName = f"Button Shard {self.id}"
+            self.valid_colors = valid_colors
+        self.shard_name = f"Button Shard {self.id}"
 
     
     def __repr__(self) -> str:
-        return f"ButtonData(id={self.id!r}, color={self.color!r}, isBroken={self.isBroken!r})"
+        return f"ButtonData(id={self.id!r}, color={self.color!r}, is_broken={self.is_broken!r})"
 
 # Just a container for the list of shards in a shard bundle to make code more readable
 class ShardBundleData:

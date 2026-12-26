@@ -118,10 +118,10 @@ class GlyphsWorld(World):
         r1_roadblock_button_1 = self.buttons["R1F Right"]
         r1_roadblock_button_2 = self.buttons["R2A Gate Left"]
 
-        if r1_roadblock_button_1.isBroken and not self.options.logical_wall_jumps.value:
-            self.multiworld.early_items[self.player][r1_roadblock_button_1.shardName] = 1
-        if r1_roadblock_button_2.isBroken:
-            self.multiworld.early_items[self.player][r1_roadblock_button_2.shardName] = 1
+        if r1_roadblock_button_1.is_broken and not self.options.logical_wall_jumps.value:
+            self.multiworld.early_items[self.player][r1_roadblock_button_1.shard_name] = 1
+        if r1_roadblock_button_2.is_broken:
+            self.multiworld.early_items[self.player][r1_roadblock_button_2.shard_name] = 1
     
     def set_rules(self):
         set_rules(self)

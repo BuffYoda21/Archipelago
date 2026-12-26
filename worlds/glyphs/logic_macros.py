@@ -59,7 +59,7 @@ def can_dash_attack(state: CollectionState, player: int) -> bool:
 def can_wall_jump(state: CollectionState, world: "GlyphsWorld") -> bool:
     return world.wall_jump_rule(state)
 
-def can_press_buttons(state: CollectionState, world: "GlyphsWorld", button_list: list[str], allowedFaults: int=0) -> bool:
+def can_press_buttons(state: CollectionState, world: "GlyphsWorld", button_list: list[str], allowed_faults: int=0) -> bool:
     player = world.player
     items = state.prog_items[player]
     prog_dash = items["Progressive Dash Orb"]
@@ -79,13 +79,13 @@ def can_press_buttons(state: CollectionState, world: "GlyphsWorld", button_list:
         elif button.color == ButtonColor.GREEN:
             faults += prog_dash < 2 and not has_sword
 
-        if faults > allowedFaults:
+        if faults > allowed_faults:
             return False
 
     return True
 
 def is_button_broken(state: CollectionState, world: "GlyphsWorld", button: ButtonData) -> bool:
-    if not button.isBroken:
+    if not button.is_broken:
         return False
     
     player = world.player
@@ -93,7 +93,7 @@ def is_button_broken(state: CollectionState, world: "GlyphsWorld", button: Butto
 
     bundle = get_shard_bundle_from_shard(world, button.id)
     if bundle is None:
-        return items[button.shardName] == 0
+        return items[button.shard_name] == 0
     return items[bundle] == 0
 
 def between_buttons_missing(state: CollectionState, world: "GlyphsWorld") -> int:
