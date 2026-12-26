@@ -6,6 +6,8 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from . import GlyphsWorld
 
+# reference map here: https://docs.google.com/drawings/d/11DQQVcq0GAYjFShZs-McEZkcpY2-PP28NdRyncZrORw/edit?usp=sharing
+# note: regions listed here are only for generation, vanilla region names will be listed for the user
 def create_regions(world: "GlyphsWorld"):
     create_region(world, "Menu")
     create_region(world, "Region 1A")
