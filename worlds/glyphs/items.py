@@ -113,15 +113,6 @@ def create_event_item(world: "GlyphsWorld", name: str) -> Item:
     data = item_table[name]
     return GlyphsItem(name, data.classification, None, world.player)
 
-def create_multiple_items(world: "GlyphsWorld", name: str, count: int,
-                          item_type: ItemClassification = ItemClassification.progression) -> List[Item]:
-    data = item_table[name]
-    itemlist: List[Item] = []
-
-    for i in range(count):
-        itemlist += [GlyphsItem(name, item_type, data.ap_code, world.player)]
-
-    return itemlist
 
 def create_junk_items(world: "GlyphsWorld", count: int) -> List[Item]:
     junk_pool: List[Item] = []
@@ -229,33 +220,33 @@ shard_bundles = {
 }
 
 event_items = {
-    "Defeat Runic Construct":        ItemData(None,  ItemClassification.progression_skip_balancing),
-    "Defeat Gilded Serpent":         ItemData(None,  ItemClassification.progression_skip_balancing),
-    "Collapse Unlock":               ItemData(None,  ItemClassification.progression_skip_balancing),
-    "Wizard True Defeat":            ItemData(None,  ItemClassification.progression_skip_balancing),
-    "Defeat Null":                   ItemData(None,  ItemClassification.progression_skip_balancing),
-    "Defeat Spearman":               ItemData(None,  ItemClassification.progression_skip_balancing),
-    "Serpent Lock 1":                ItemData(None,  ItemClassification.progression_skip_balancing),
-    "Serpent Lock 2":                ItemData(None,  ItemClassification.progression_skip_balancing),
-    "Serpent Lock 3":                ItemData(None,  ItemClassification.progression_skip_balancing),
-    "Stalker Sigil 1":               ItemData(None,  ItemClassification.progression_skip_balancing),
-    "Stalker Sigil 2":               ItemData(None,  ItemClassification.progression_skip_balancing),
-    "Stalker Sigil 3":               ItemData(None,  ItemClassification.progression_skip_balancing),
-    "Solve Flower Puzzle":           ItemData(None,  ItemClassification.progression_skip_balancing),
-    "Clarity":                       ItemData(None,  ItemClassification.progression_skip_balancing),
-    "Last Fracture":                 ItemData(None,  ItemClassification.progression_skip_balancing),
-    "Clear Act 1":                   ItemData(None,  ItemClassification.progression_skip_balancing),
-    "Clear Act 2":                   ItemData(None,  ItemClassification.progression_skip_balancing),
+    "Defeat Runic Construct":        ItemData(None, ItemClassification.progression_skip_balancing),
+    "Defeat Gilded Serpent":         ItemData(None, ItemClassification.progression_skip_balancing),
+    "Collapse Unlock":               ItemData(None, ItemClassification.progression_skip_balancing),
+    "Wizard True Defeat":            ItemData(None, ItemClassification.progression_skip_balancing),
+    "Defeat Null":                   ItemData(None, ItemClassification.progression_skip_balancing),
+    "Defeat Spearman":               ItemData(None, ItemClassification.progression_skip_balancing),
+    "Serpent Lock 1":                ItemData(None, ItemClassification.progression_skip_balancing),
+    "Serpent Lock 2":                ItemData(None, ItemClassification.progression_skip_balancing),
+    "Serpent Lock 3":                ItemData(None, ItemClassification.progression_skip_balancing),
+    "Stalker Sigil 1":               ItemData(None, ItemClassification.progression_skip_balancing),
+    "Stalker Sigil 2":               ItemData(None, ItemClassification.progression_skip_balancing),
+    "Stalker Sigil 3":               ItemData(None, ItemClassification.progression_skip_balancing),
+    "Solve Flower Puzzle":           ItemData(None, ItemClassification.progression_skip_balancing),
+    "Clarity":                       ItemData(None, ItemClassification.progression_skip_balancing),
+    "Last Fracture":                 ItemData(None, ItemClassification.progression_skip_balancing),
+    "Clear Act 1":                   ItemData(None, ItemClassification.progression_skip_balancing),
+    "Clear Act 2":                   ItemData(None, ItemClassification.progression_skip_balancing),
 }
 
 goal_items = {
-    "False Ending":                  ItemData(None,    ItemClassification.progression_skip_balancing),
-    "Good Ending":                   ItemData(None,    ItemClassification.progression_skip_balancing),
-    "True Ending":                   ItemData(None,    ItemClassification.progression_skip_balancing),
-    "Perfect Clarity":               ItemData(None,    ItemClassification.progression_skip_balancing),
-    "Smilemask Ending":              ItemData(None,    ItemClassification.progression_skip_balancing),
-    "Omnipotence Ending":            ItemData(None,    ItemClassification.progression_skip_balancing),
-    "Epilogue Ending":               ItemData(None,    ItemClassification.progression_skip_balancing),
+    "False Ending":                  ItemData(None, ItemClassification.progression_skip_balancing),
+    "Good Ending":                   ItemData(None, ItemClassification.progression_skip_balancing),
+    "True Ending":                   ItemData(None, ItemClassification.progression_skip_balancing),
+    "Perfect Clarity":               ItemData(None, ItemClassification.progression_skip_balancing),
+    "Smilemask Ending":              ItemData(None, ItemClassification.progression_skip_balancing),
+    "Omnipotence Ending":            ItemData(None, ItemClassification.progression_skip_balancing),
+    "Epilogue Ending":               ItemData(None, ItemClassification.progression_skip_balancing),
 }
 
 item_table = {
