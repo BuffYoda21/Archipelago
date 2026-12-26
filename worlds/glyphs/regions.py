@@ -32,7 +32,7 @@ def create_region(world: "GlyphsWorld", name: str) -> Region:
     world.multiworld.regions.append(reg)
     return reg
 
-region_table = {
+region_table = [
     "Menu",
     "Region 1A",
     "Region 1B",
@@ -85,4 +85,4 @@ region_table = {
     "Act 2",
     "Act 3",
     "Epilogue",
-}
+]
