@@ -96,7 +96,7 @@ def connect_entrances(world: "GlyphsWorld"):
     connect_areas(world, "Region 3E",       "Region 3F",            lambda state: has_grapple(state, player)        and can_press_buttons(state, world, ["R3E Upper", "R3E Lower Room 1", "R3E Lower Room 2", "R3E Lower Room 3"]))
     connect_areas(world, "Region 3E",       "Collapse",             lambda state: has_grapple(state, player)        and collapse_available(state, player) and can_press_buttons(state, world, ["R3E Upper"]))
     if get_button_color(world, "R3G Right") == ButtonColor.GREEN:
-        connect_areas(world, "Region 3G",   "Region 3H",            lambda state: has_grapple(state, player)        and (has_sword(state, player)) or can_press_buttons(state, world, ["R3G Left"]) and can_press_buttons(state, world, ["R3G Right"]))
+        connect_areas(world, "Region 3G",   "Region 3H",            lambda state: has_grapple(state, player)        and (has_sword(state, player) or can_press_buttons(state, world, ["R3G Left"]) and can_press_buttons(state, world, ["R3G Right"])))
     else:
         connect_areas(world, "Region 3G",   "Region 3H",            lambda state: has_grapple(state, player)        and can_press_buttons(state, world, ["R3G Left", "R3G Right"]))
     connect_areas(world, "Region 3H",       "Region 3I",            lambda state: has_grapple(state, player)        and can_press_buttons(state, world, ["R3H Left", "R3H Middle", "R3H Right", "R3H Gate Left"]))
