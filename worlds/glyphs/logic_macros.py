@@ -13,7 +13,7 @@ def set_macro_rules(world: "GlyphsWorld") -> None:
     player = world.player
 
     if world.options.logical_wall_jumps.value:
-        world.wall_jump_rule = lambda state: can_dash(state, player)
+        world.wall_jump_rule = lambda state: True
     else:
         world.wall_jump_rule = lambda state: False
 
@@ -53,18 +53,11 @@ def set_macro_rules(world: "GlyphsWorld") -> None:
 def has_sword(state: CollectionState, player: int) -> bool:
     return state.has("Progressive Sword", player, 1)
 
-def can_dash(state: CollectionState, player: int) -> bool:
-    return state.has("Progressive Dash Orb", player, 1)
-
 def can_dash_attack(state: CollectionState, player: int) -> bool:
     return state.has("Progressive Dash Orb", player, 2)
 
 def can_wall_jump(state: CollectionState, world: "GlyphsWorld") -> bool:
     return world.wall_jump_rule(state)
-
-## Logically will never be needed
-# def can_chain_wall_jumps(state: CollectionState, player: int, world: "GlyphsWorld") -> bool:
-#     return can_wall_jump(state, player, world) and world.options.LogicalWallJumpChains.value
 
 def can_press_buttons(state: CollectionState, world: "GlyphsWorld", button_list: list[str], allowedFaults: int=0) -> bool:
     player = world.player
@@ -81,8 +74,6 @@ def can_press_buttons(state: CollectionState, world: "GlyphsWorld", button_list:
             faults += 1
         elif button.color == ButtonColor.PINK:
             faults += not has_parry
-        elif button.color == ButtonColor.BLUE:
-            faults += prog_dash < 1
         elif button.color == ButtonColor.YELLOW:
             faults += prog_dash < 2
         elif button.color == ButtonColor.GREEN:
@@ -220,14 +211,14 @@ def can_start_flower_puzzle(state: CollectionState, player: int) -> bool:
     """
     If used in an entrance access rule, wrap with `multiworld.register_indirect_condition(world.get_region("Region 1E"), <foo>)`.
     """
-    return state.can_reach_region("Region 1E", player) and can_dash(state, player)
+    return state.can_reach_region("Region 1E", player)
 
 # depricated
 def can_solve_flower_puzzle(state: CollectionState, player: int) -> bool:
     """
     If used in an entrance access rule, wrap with `multiworld.register_indirect_condition(world.get_region("Region 1E"), <foo>)`.
     """
-    return can_start_flower_puzzle(state, player) and defeated_gilded_serpent(state, player) and can_dash(state, player) and can_press_green_buttons(state, player) and has_grapple(state, player)
+    return can_start_flower_puzzle(state, player) and defeated_gilded_serpent(state, player) and can_press_green_buttons(state, player) and has_grapple(state, player)
 
 def flower_puzzle_completion(state: CollectionState, world: "GlyphsWorld", target: int=3) -> bool:
     """
@@ -238,7 +229,7 @@ def flower_puzzle_completion(state: CollectionState, world: "GlyphsWorld", targe
     wall_jump = can_wall_jump(state, world)
     if target <= 0:
         return True
-    if state.can_reach_region("Region 1E", player) and can_dash(state, player) and can_press_buttons(state, world, ["R1B 4th Lowest", "R1B 5th Lowest"]) and (wall_jump or can_press_buttons(state, world, ["R1B 6th Lowest"])):
+    if state.can_reach_region("Region 1E", player) and can_press_buttons(state, world, ["R1B 4th Lowest", "R1B 5th Lowest"]) and (wall_jump or can_press_buttons(state, world, ["R1B 6th Lowest"])):
         completion += 1
         if completion >= target:
             return True
@@ -279,7 +270,7 @@ def can_access_all_silver_shards_old(state: CollectionState, player: int) -> boo
 def can_access_all_silver_shards(state: CollectionState, world: "GlyphsWorld") -> bool:
     player = world.player
     return (
-        can_dash(state, player) and has_grapple(state, player) and (defeated_gilded_serpent(state, player) or can_fight(state, world)) and
+        has_grapple(state, player) and (defeated_gilded_serpent(state, player) or can_fight(state, world)) and
         (can_wall_jump(state, world) or can_press_buttons(state, world, ["R1B Lowest", "R1B 3rd Lowest", "R1B 6th Lowest"])) and
         (can_parry(state, player) or (get_button_color(world, "R2G Upper Middle") != ButtonColor.BLACK and can_press_buttons(state, world, ["R2G Upper Left", "R2G Upper Middle"]))) and
         can_press_buttons(state, world, ["R1B 4th Lowest", "R1B 5th Lowest", "R2E Lower", "R2G Middle", "R2G Moving Platform", "R2N Chase 1", "R3E Upper"]) and

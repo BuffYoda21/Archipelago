@@ -26,13 +26,6 @@ class StartingSword(Toggle):
     display_name = "Starting Sword"
     default = False
 
-class StartingDash(Toggle):
-    """
-    Start the game with dash unlocked.
-    """
-    display_name = "Starting Dash"
-    default = False
-
 
 
 # Randomization Options
@@ -275,7 +268,6 @@ class GlyphsOptions(PerGameCommonOptions):
     # Game Options
     goal:                       Goal
     starting_sword:             StartingSword
-    starting_dash:              StartingDash
     death_link:                 DeathLink
 
     # Randomization Options
@@ -313,7 +305,6 @@ option_groups = [
         [
             Goal,
             StartingSword,
-            StartingDash,
             DeathLink,
         ]
     ),

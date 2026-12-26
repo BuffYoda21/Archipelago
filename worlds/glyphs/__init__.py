@@ -98,6 +98,9 @@ class GlyphsWorld(World):
             self.options.button_shard_percent.value = 1
 
         self.multiworld.push_precollected(create_item(self, "Map"))
+        # Rules will never need to explicitly check for one dash anymore but dash attack and fast dash attack
+        # still are represented as 2-3 progressive orbs respectively to avoid confusion.
+        self.multiworld.push_precollected(create_item(self, "Progressive Dash Orb"))
 
         if not self.options.hat_shuffle.value:
             for item_name, item_data in hats.items():
@@ -109,22 +112,8 @@ class GlyphsWorld(World):
         elif not self.options.swordless_combat.value:
             self.multiworld.early_items[self.player]["Progressive Sword"] = 1
 
-        if self.options.starting_dash.value:
-            self.multiworld.push_precollected(create_item(self, "Progressive Dash Orb"))
-        else:
-            self.multiworld.early_items[self.player]["Progressive Dash Orb"] = 1
-
         if not self.is_ut:
             randomize_buttons(self, self.options.random_button_color_percent.value, self.options.button_shard_percent.value)
-
-            early_button_1 = self.buttons["R1C First"]
-            early_button_2 = self.buttons["R1C Second"]
-
-            if not self.options.starting_dash.value:
-                if early_button_1.color != ButtonColor.RED:
-                    early_button_1.color = ButtonColor.RED
-                if early_button_2.color != ButtonColor.RED:
-                    early_button_2.color = ButtonColor.RED
 
         r1_roadblock_button_1 = self.buttons["R1F Right"]
         r1_roadblock_button_2 = self.buttons["R2A Gate Left"]
@@ -155,7 +144,6 @@ class GlyphsWorld(World):
             "options": {
                 "goal":                         self.options.goal.value,
                 "starting_sword":               self.options.starting_sword.value,
-                "starting_dash":                self.options.starting_dash.value,
                 "death_link":                   self.options.death_link.value,
                 "random_shop_prices":           self.options.random_shop_prices.value,
                 "random_button_color_percent":  self.options.random_button_color_percent.value,

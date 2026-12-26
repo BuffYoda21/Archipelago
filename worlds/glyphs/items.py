@@ -30,16 +30,6 @@ def create_itempool(world: "GlyphsWorld") -> List[Item]:
             sword.count - 1
         )
 
-    if world.options.starting_dash.value:
-        dash = world.items["Progressive Dash Orb"]
-        assert dash.count is not None
-
-        world.items["Progressive Dash Orb"] = ItemData(
-            2, 
-            ItemClassification.progression | ItemClassification.useful,
-            dash.count - 1
-        )
-
     for item_name, item_data in world.items.items():
         for _ in range(item_data.count or 1):
             itempool.append(create_item(world, item_name))
@@ -180,7 +170,7 @@ progression_items = {
     
     # Upgrades
     "Progressive Sword":             ItemData(1,     ItemClassification.progression | ItemClassification.useful,                2),
-    "Progressive Dash Orb":          ItemData(2,     ItemClassification.progression | ItemClassification.useful,                3),
+    "Progressive Dash Orb":          ItemData(2,     ItemClassification.progression | ItemClassification.useful,                2),
     "Map":                           ItemData(3,     ItemClassification.progression | ItemClassification.useful,                0),     # decided to make this a starting item
     "Grapple":                       ItemData(4,     ItemClassification.progression | ItemClassification.useful,                1),
     "Progressive Parry":             ItemData(5,     ItemClassification.progression | ItemClassification.useful,                2),
