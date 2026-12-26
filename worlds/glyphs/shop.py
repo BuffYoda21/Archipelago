@@ -1,5 +1,5 @@
 from typing import TYPE_CHECKING
-from .Options import GlyphsOptions
+from .options import GlyphsOptions
 
 options: GlyphsOptions
 

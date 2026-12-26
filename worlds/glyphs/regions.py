@@ -1,6 +1,6 @@
 from BaseClasses import Region
-from .Types import GlyphsLocation
-from .Locations import location_table, is_valid_location
+from .types import GlyphsLocation
+from .locations import location_table, is_valid_location
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:

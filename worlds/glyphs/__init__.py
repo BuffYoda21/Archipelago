@@ -3,14 +3,14 @@ from Options import Option, OptionError
 from worlds.AutoWorld import World, CollectionState, WebWorld
 from typing import Any, Callable, Dict, Optional, TextIO
 
-from .Shop import get_shop_prices
-from .Types import ButtonData, ButtonColor, ItemData, ShardBundleData
-from .Locations import get_location_names, get_total_locations
-from .Items import create_item, create_itempool, item_table, hats
-from .Options import GlyphsOptions, option_groups
-from .Regions import create_regions
-from .Rules import set_rules, connect_entrances
-from .Buttons import get_broken_button_ids, get_shard_bundle_spoiler_data, init_buttons, load_button_spoiler_data, load_shard_bundle_spoiler_data, randomize_buttons, get_raw_button_color_data, get_button_color_spoiler_data, get_broken_button_spoiler_data
+from .shop import get_shop_prices
+from .types import ButtonData, ButtonColor, ItemData, ShardBundleData
+from .locations import get_location_names, get_total_locations
+from .items import create_item, create_itempool, item_table, hats
+from .options import GlyphsOptions, option_groups
+from .regions import create_regions
+from .rules import set_rules, connect_entrances
+from .buttons import get_broken_button_ids, get_shard_bundle_spoiler_data, init_buttons, load_button_spoiler_data, load_shard_bundle_spoiler_data, randomize_buttons, get_raw_button_color_data, get_button_color_spoiler_data, get_broken_button_spoiler_data
 
 class GlyphsWeb(WebWorld):
     theme = "stone"

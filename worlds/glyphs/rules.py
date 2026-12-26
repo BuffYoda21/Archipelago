@@ -2,8 +2,8 @@ from collections.abc import Callable
 from BaseClasses import CollectionRule, Entrance, CollectionState
 from worlds.generic.Rules import set_rule
 from typing import TYPE_CHECKING
-from .Buttons import get_button_name
-from .Macros import *
+from .buttons import get_button_name
+from .logic_macros import *
 
 if TYPE_CHECKING:
     from . import GlyphsWorld

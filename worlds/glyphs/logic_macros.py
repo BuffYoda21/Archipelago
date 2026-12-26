@@ -3,8 +3,8 @@ from collections.abc import Callable
 from BaseClasses import CollectionState
 from typing import TYPE_CHECKING
 
-from .Buttons import get_button_color, get_shard_bundle_from_shard
-from .Types import ButtonColor, ButtonData
+from .buttons import get_button_color, get_shard_bundle_from_shard
+from .types import ButtonColor, ButtonData
 
 if TYPE_CHECKING:
     from . import GlyphsWorld

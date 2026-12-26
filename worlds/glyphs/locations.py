@@ -1,8 +1,8 @@
 from typing import Dict, TYPE_CHECKING
 
-from .Util import to_generic_readable_region_name
-from .Types import LocData
-from .Buttons import glyphs_buttons
+from .utils import to_generic_readable_region_name
+from .types import LocData
+from .buttons import glyphs_buttons
 
 if TYPE_CHECKING:
     from . import GlyphsWorld

@@ -1,7 +1,7 @@
 from BaseClasses import Item, ItemClassification
-from .Buttons import get_broken_button_ids, get_broken_buttons, get_shard_name, glyphs_buttons
-from .Types import ItemData, GlyphsItem, ShardBundleData
-from .Locations import get_total_locations
+from .buttons import get_broken_button_ids, get_broken_buttons, get_shard_name, glyphs_buttons
+from .types import ItemData, GlyphsItem, ShardBundleData
+from .locations import get_total_locations
 from typing import List, Dict, TYPE_CHECKING
 
 if TYPE_CHECKING:
