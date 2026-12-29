@@ -28,7 +28,7 @@ def is_valid_location(world: "GlyphsWorld", name) -> bool:
 
 default_locations = {
     # Region 1
-    "(R1) Starting Item":                               LocData(1,  "Region 1A"),
+  # "(R1) Starting Item":                               LocData(1,  "Region 1A"), # Helped with restrictive starts but I dont think is necessary anymore
     "(R1) Sword Pedestal":                              LocData(2,  "Region 1D"),
     "(R1) Runic Construct Reward":                      LocData(3,  "Region 1E"),
     "(R1) Map Pedestal":                                LocData(4,  "Region 1B"),
