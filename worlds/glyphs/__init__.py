@@ -108,8 +108,8 @@ class GlyphsWorld(World):
         if not self.is_ut:
             randomize_buttons(self, self.options.random_button_color_percent.value, self.options.button_shard_percent.value)
 
-        r1_roadblock_button_1 = self.buttons["R1F Right"]
-        r1_roadblock_button_2 = self.buttons["R2A Gate Left"]
+        r1_roadblock_button_1 = self.buttons["I6"]
+        r1_roadblock_button_2 = self.buttons["I9"]
 
         if r1_roadblock_button_1.is_broken and not self.options.logical_wall_jumps.value:
             self.multiworld.early_items[self.player][r1_roadblock_button_1.shard_name] = 1
