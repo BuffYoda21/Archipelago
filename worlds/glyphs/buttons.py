@@ -1,6 +1,6 @@
 from typing import TYPE_CHECKING
 
-from .utils import to_generic_readable_region_name
+from .utils import button_id_to_region_name
 from .options import GlyphsOptions
 from .types import ButtonData, ButtonColor, ShardBundleData
 from copy import deepcopy
@@ -88,7 +88,7 @@ def is_broken(world: "GlyphsWorld", button: str) -> bool:
     return world.buttons[button].is_broken
 
 def get_button_name(world: "GlyphsWorld", button: str) -> str:
-    return f"Button {world.buttons[button].id} ({to_generic_readable_region_name(world.buttons[button].region)})"
+    return f"Button {world.buttons[button].id} ({button_id_to_region_name(glyphs_buttons[button].id)})"
 
 def get_shard_name(world: "GlyphsWorld", button: str) -> str:
     return f"Button Shard {world.buttons[button].id}"
@@ -137,6 +137,8 @@ def load_shard_bundle_spoiler_data(world: "GlyphsWorld", shard_bundles: dict[str
 
 glyphs_buttons = {
 # --- Button Name ----------------------- ID - Region ---- Default Color ------------------- Valid Random Colors ----------- #
+
+    # Region 1
     "I3 Save":                  ButtonData(0,   "I3",           RED,    valid_colors=[RED                                  ]),
     "M1":                       ButtonData(1,   "M1",           RED,    valid_colors=[RED, BLUE, GREEN, YELLOW,       BLACK]),
     "L1 Lowest":                ButtonData(2,   "L1",           RED,    valid_colors=[RED, BLUE, GREEN, YELLOW             ]),
@@ -154,6 +156,8 @@ glyphs_buttons = {
     "M4 Save":                  ButtonData(14,  "M4",           RED,    valid_colors=[RED, BLUE, GREEN, YELLOW             ]),
     "I6":                       ButtonData(15,  "I6",           RED,    valid_colors=[RED, BLUE, GREEN, YELLOW,       BLACK]),
     "I9":                       ButtonData(16,  "I9",           RED,    valid_colors=[RED, BLUE, GREEN, YELLOW             ]),
+
+    # Region 2
     "I10":                      ButtonData(17,  "I10",          RED,    valid_colors=[RED, BLUE, GREEN, YELLOW             ]),
     "I9 Save":                  ButtonData(18,  "I9",           RED,    valid_colors=[RED, BLUE, GREEN, YELLOW             ]),
     "I10 Save":                 ButtonData(19,  "I10",          RED,    valid_colors=[RED, BLUE, GREEN, YELLOW             ]),
@@ -231,6 +235,8 @@ glyphs_buttons = {
     "M17 Puzzle":               ButtonData(91,  "M17",          RED,    valid_colors=[RED, BLUE, GREEN, YELLOW             ]),
     "M22 Save":                 ButtonData(92,  "M22",          RED,    valid_colors=[RED, BLUE, GREEN, YELLOW             ]),
     "N18 Save":                 ButtonData(93,  "N18",          RED,    valid_colors=[RED, BLUE, GREEN, YELLOW             ]),
+
+    # Region 3
     "Mirror Green":             ButtonData(94,  "Mirror Room",  GREEN,  valid_colors=[           GREEN                     ]),
     "Mirror Blue":              ButtonData(95,  "Mirror Room",  BLUE,   valid_colors=[RED, BLUE, GREEN, YELLOW             ]),
     "R13":                      ButtonData(96,  "R13",          GREEN,  valid_colors=[RED, BLUE, GREEN, YELLOW             ]),
@@ -273,6 +279,8 @@ glyphs_buttons = {
     "W22 Challenge 3":          ButtonData(133, "W22",          GREEN,  valid_colors=[RED, BLUE, GREEN, YELLOW             ]),
     "W22 Challenge 4":          ButtonData(134, "W22",          GREEN,  valid_colors=[RED, BLUE, GREEN, YELLOW             ]),
     "V23 Save":                 ButtonData(135, "V23",          RED,    valid_colors=[RED, BLUE, GREEN, YELLOW             ]),
+
+    # Region 4
     "K9":                       ButtonData(136, "K9",           GREEN,  valid_colors=[           GREEN                     ]),
     "K10":                      ButtonData(137, "K10",          BLUE,   valid_colors=[RED, BLUE, GREEN, YELLOW, PINK       ]),
     "K12":                      ButtonData(138, "K12",          YELLOW, valid_colors=[RED, BLUE, GREEN, YELLOW             ]),
@@ -324,6 +332,8 @@ glyphs_buttons = {
     "S7 Upper":                 ButtonData(184, "S7",           RED,    valid_colors=[RED, BLUE, GREEN, YELLOW,       BLACK]),
     "S7 Save":                  ButtonData(185, "S7",           RED,    valid_colors=[RED, BLUE, GREEN, YELLOW             ]),
     "AF8 Save":                 ButtonData(186, "AF8",          RED,    valid_colors=[RED, BLUE, GREEN, YELLOW             ]),
+
+    # Dark Region
     "P21":                      ButtonData(187, "P21",          GREEN,  valid_colors=[           GREEN                     ]),
     "O19 Lower":                ButtonData(188, "O19",          GREEN,  valid_colors=[           GREEN                     ]),
     "O19 Upper":                ButtonData(189, "O19",          YELLOW, valid_colors=[RED, BLUE, GREEN, YELLOW             ]),
@@ -331,15 +341,25 @@ glyphs_buttons = {
     "O23 Middle":               ButtonData(191, "O23",          GREEN,  valid_colors=[           GREEN                     ]),
     "O23 Upper":                ButtonData(192, "O23",          BLUE,   valid_colors=[RED, BLUE, GREEN, YELLOW             ]),
     "O28 Save":                 ButtonData(193, "O28",          RED,    valid_colors=[RED, BLUE, GREEN, YELLOW             ]),
+
+    # Smile Shop
     "Smile Refund":             ButtonData(194, "Smile Shop",   RED,    valid_colors=[RED                                  ]),
     "Smile Hidden":             ButtonData(195, "Smile Shop",   GREEN,  valid_colors=[RED, BLUE, GREEN, YELLOW             ]),
+
+    # Collapse
     "Collapse George Rescue":   ButtonData(196, "Collapse",     RED,    valid_colors=[RED, BLUE, GREEN, YELLOW             ]),
+
+    # Act 1
     "Void Chase 1":             ButtonData(197, "Act 1",        BLUE,   valid_colors=[RED, BLUE, GREEN, YELLOW             ]),
     "Void Chase 2":             ButtonData(198, "Act 1",        RED,    valid_colors=[RED, BLUE, GREEN, YELLOW             ]),
     "Void Chase 3":             ButtonData(199, "Act 1",        YELLOW, valid_colors=[RED, BLUE, GREEN, YELLOW             ]),
     "Void Chase 4":             ButtonData(200, "Act 1",        YELLOW, valid_colors=[RED, BLUE, GREEN, YELLOW             ]),
     "Void Chase Gate":          ButtonData(201, "Act 1",        RED,    valid_colors=[RED, BLUE, GREEN, YELLOW             ]),
+
+    # Epilogue
     "Epilogue 1":               ButtonData(202, "Epilogue",     RED,    valid_colors=[RED, BLUE, GREEN, YELLOW             ]),
+
+    # The Between
     "Between Save":             ButtonData(203, "The Between",  RED,    valid_colors=[RED, BLUE, GREEN, YELLOW             ]),
     "Between Gate Left":        ButtonData(204, "The Between",  RED,    valid_colors=[RED, BLUE, GREEN, YELLOW             ]),
     "Between rm1":              ButtonData(205, "The Between",  GREEN,  valid_colors=[RED, BLUE, GREEN, YELLOW             ]),

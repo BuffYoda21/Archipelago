@@ -1,6 +1,6 @@
 from typing import Dict, TYPE_CHECKING
 
-from .utils import to_generic_readable_region_name
+from .utils import button_id_to_region_name
 from .types import LocData
 from .buttons import glyphs_buttons
 
@@ -138,7 +138,7 @@ default_locations = {
 }
 
 buttonsanity_locations = {
-    f"Button {glyphs_buttons[key].id} ({to_generic_readable_region_name(glyphs_buttons[key].region)})": LocData(
+    f"Button {glyphs_buttons[key].id} ({button_id_to_region_name(glyphs_buttons[key].id)})": LocData(
         glyphs_buttons[key].id + 10000,
         glyphs_buttons[key].region
     )
