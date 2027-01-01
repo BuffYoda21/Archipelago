@@ -94,46 +94,6 @@ def is_button_broken(state: CollectionState, world: "GlyphsWorld", button: Butto
         return items[button.shard_name] == 0
     return items[bundle] == 0
 
-def between_buttons_missing(state: CollectionState, world: "GlyphsWorld") -> int:
-    """
-    DEPRICATED
-    Use between_completion instead
-    """
-    count = 0
-    if not can_press_buttons(state, world, ["Between rm1"]):
-        count += 1
-    if not can_press_buttons(state, world, ["Between rm4"]):
-        count += 1
-    if not can_press_buttons(state, world, ["Between rm5"]):
-        count += 1
-    if not can_press_buttons(state, world, ["Between rm10"]):
-        count += 1
-    if not can_press_buttons(state, world, ["Between rm13"]):
-        count += 1
-    if not can_press_buttons(state, world, ["Between rm19"]):
-        count += 1
-    if not can_press_buttons(state, world, ["Between rm28"]):
-        count += 1
-    if not can_press_buttons(state, world, ["Between rm30"]):
-        count += 1
-    if not can_press_buttons(state, world, ["Between rm39"]):
-        count += 1
-    if not can_press_buttons(state, world, ["Between rm40"]):
-        count += 1
-    if not can_press_buttons(state, world, ["Between rm43 Button 1"]):
-        count += 1
-    if not can_press_buttons(state, world, ["Between rm43 Button 2"]):
-        count += 1
-    if not can_press_buttons(state, world, ["Between rm57"]):
-        count += 1
-    if not can_press_buttons(state, world, ["Between rm66"]):
-        count += 1
-    if not can_press_buttons(state, world, ["Between rm71"]):
-        count += 1
-    if not can_press_buttons(state, world, ["Between Pre-Boss 1"]):
-        count += 1
-    return count
-
 def between_completion(state: CollectionState, world: "GlyphsWorld", missing_allowed: int=0) -> bool:
     buttons_to_check = ["Between rm1", "Between rm4", "Between rm5", "Between rm10", "Between rm13", "Between rm19", "Between rm28", "Between rm30", "Between rm39",
                         "Between rm40", "Between rm43 Button 1", "Between rm43 Button 2", "Between rm57", "Between rm66", "Between rm71", "Between Pre-Boss 1"]
@@ -156,14 +116,14 @@ def can_parry(state: CollectionState, player: int) -> bool:
 
 def serpent_door_open(state: CollectionState, world: "GlyphsWorld") -> bool:
     player = world.player
-    return state.has("Serpent Lock 1", player) and state.has("Serpent Lock 2", player) and state.has("Serpent Lock 3", player) and can_press_buttons(state, world, ["R2B Gate Left"])
+    return state.has("Serpent Lock 1", player) and state.has("Serpent Lock 2", player) and state.has("Serpent Lock 3", player) and can_press_buttons(state, world, ["I17"])
 
 def stalker_sigils_present(state: CollectionState, player: int) -> bool:
     return state.has("False Ending", player)
 
 def shadow_chase_open(state: CollectionState, world: "GlyphsWorld") -> bool:
     player = world.player
-    return state.has("Stalker Sigil 1", player) and state.has("Stalker Sigil 2", player) and state.has("Stalker Sigil 3", player) and can_press_buttons(state, world, ["R2J Gate Left"])
+    return state.has("Stalker Sigil 1", player) and state.has("Stalker Sigil 2", player) and state.has("Stalker Sigil 3", player) and can_press_buttons(state, world, ["D20"])
 
 def has_clarity(state: CollectionState, player: int) -> bool:
     return state.has("Clarity", player)
@@ -204,20 +164,6 @@ def act_3_available(state: CollectionState, player: int) -> bool:
 def void_gate_open(state: CollectionState, player: int) -> bool:
     return state.has("Void Gate Shard", player, 7)
 
-# depricated
-def can_start_flower_puzzle(state: CollectionState, player: int) -> bool:
-    """
-    If used in an entrance access rule, wrap with `multiworld.register_indirect_condition(world.get_region("Region 1E"), <foo>)`.
-    """
-    return state.can_reach_region("Region 1E", player)
-
-# depricated
-def can_solve_flower_puzzle(state: CollectionState, player: int) -> bool:
-    """
-    If used in an entrance access rule, wrap with `multiworld.register_indirect_condition(world.get_region("Region 1E"), <foo>)`.
-    """
-    return can_start_flower_puzzle(state, player) and defeated_gilded_serpent(state, player) and can_press_green_buttons(state, player) and has_grapple(state, player)
-
 def flower_puzzle_completion(state: CollectionState, world: "GlyphsWorld", target: int=3) -> bool:
     """
     If used in an entrance access rule, wrap with `multiworld.register_indirect_condition(world.get_region("Region 1E"), <foo>)`.
@@ -227,62 +173,34 @@ def flower_puzzle_completion(state: CollectionState, world: "GlyphsWorld", targe
     wall_jump = can_wall_jump(state, world)
     if target <= 0:
         return True
-    if state.can_reach_region("Region 1E", player) and can_press_buttons(state, world, ["R1B 4th Lowest", "R1B 5th Lowest"]) and (wall_jump or can_press_buttons(state, world, ["R1B 6th Lowest"])):
+    if state.can_reach_region("M4", player) and can_press_buttons(state, world, ["L1 3rd Lowest", "L1 4th Lowest"]) and (wall_jump or can_press_buttons(state, world, ["K1 Lower"])):
         completion += 1
         if completion >= target:
             return True
     else:
         return False
-    if can_press_buttons(state, world, ["R1B Map Room", "R2A Gate Left", "R2A Upper", "R2G Lower", "R2G Middle", "R2G Moving Platform", "R2N Chase 1"]) and (wall_jump or can_press_buttons(state, world, ["R1F Right"])) and (can_parry(state, player) or (get_button_color(world, "R2G Upper Middle") != ButtonColor.BLACK and can_press_buttons(state, world, ["R2G Upper Left", "R2G Upper Middle"]))):
+    if can_press_buttons(state, world, ["J2", "I9", "I12", "G18", "F18", "F18 Plat", "K20 Left"]) and (wall_jump or can_press_buttons(state, world, ["I6"])) and (can_parry(state, player) or (get_button_color(world, "E18 Middle") != ButtonColor.BLACK and can_press_buttons(state, world, ["E18 Upper Left", "E18 Middle"]))):
         completion += 1
         if completion >= target:
             return True
     else:
         return False
-    return defeated_gilded_serpent(state, player) and has_grapple(state, player) and can_press_buttons(state, world, ["R2P Left"])
+    return defeated_gilded_serpent(state, player) and has_grapple(state, player) and can_press_buttons(state, world, ["M17"])
 
-def can_access_all_silver_shards_old(state: CollectionState, player: int) -> bool:
-    """
-    DEPRICATED
-    Use can_access_all_silver_shards instead
-    """
+def can_access_all_silver_shards(state: CollectionState, player: int) -> bool:
     return (
-        state.can_reach_location("(R1) Silver Shard Puzzle 1 - Map", player) and
-        state.can_reach_location("(R1) Silver Shard Puzzle 2 - Grapple", player) and
-        state.can_reach_location("(R1) Silver Shard Puzzle 3 - Spike Tunnel", player) and
-        state.can_reach_location("(R2S1) Silver Shard Puzzle 4 - Save Button", player) and
-        state.can_reach_location("(R2) Silver Shard Puzzle 5 - Respawn", player) and
-        state.can_reach_location("(R2) Silver Shard Puzzle 6 - Invisible", player) and
-        state.can_reach_location("(R2S2) Silver Shard Puzzle 7 - Timed", player) and
-        state.can_reach_location("(R2) Silver Shard Puzzle 8 - Avoid Respawn", player) and
-        state.can_reach_location("(R2) Silver Shard Puzzle 9 - Color Dash Puzzle", player) and
-        state.can_reach_location("(R3) Silver Shard Puzzle 10 - Mirror", player) and
-        state.can_reach_location("(R3) Silver Shard Puzzle 11 - No Dash", player) and
-        state.can_reach_location("(R3) Silver Shard Puzzle 12 - QR", player) and
-        state.can_reach_location("(R3) Silver Shard Puzzle 13 - Black Button", player) and
-        state.can_reach_location("(R3) Silver Shard Puzzle 14 - Grapple", player) and
-        state.can_reach_location("(R2) Silver Shard Puzzle 15 - Escape Serpent", player)
-    )
-
-# Should be logically equivalent to can_access_all_silver_shards_old
-def can_access_all_silver_shards(state: CollectionState, world: "GlyphsWorld") -> bool:
-    player = world.player
-    return (
-        has_grapple(state, player) and (defeated_gilded_serpent(state, player) or can_fight(state, world)) and
-        (can_wall_jump(state, world) or can_press_buttons(state, world, ["R1B Lowest", "R1B 3rd Lowest", "R1B 6th Lowest"])) and
-        (can_parry(state, player) or (get_button_color(world, "R2G Upper Middle") != ButtonColor.BLACK and can_press_buttons(state, world, ["R2G Upper Left", "R2G Upper Middle"]))) and
-        can_press_buttons(state, world, ["R1B 4th Lowest", "R1B 5th Lowest", "R2E Lower", "R2G Middle", "R2G Moving Platform", "R2N Chase 1", "R3E Upper"]) and
-        state.can_reach_region("Region 1A", player) and
-        state.can_reach_region("Region 1B", player) and
-        state.can_reach_region("Region 1F", player) and
-        state.can_reach_region("Region 2A", player) and
-        state.can_reach_region("Region 2B", player) and
-        state.can_reach_region("Region 2E", player) and
-        state.can_reach_region("Region 2G", player) and
-        state.can_reach_region("Region 2N", player) and
-        state.can_reach_region("Region 2P", player) and
-        state.can_reach_region("Region 2Q", player) and
-        state.can_reach_region("Region 3B", player) and
-        state.can_reach_region("Region 3E", player) and
-        state.can_reach_region("Region 3I", player)
+        state.can_reach_region("J0", player) and
+        state.can_reach_region("H6", player) and
+        state.can_reach_region("J8", player) and
+        state.can_reach_region("D11", player) and
+        state.can_reach_region("H17", player) and
+        state.can_reach_region("J15", player) and
+        state.can_reach_region("E21", player) and
+        state.can_reach_region("M17", player) and
+        state.can_reach_region("N17", player) and
+        state.can_reach_region("Mirror Room", player) and
+        state.can_reach_region("T12", player) and
+        state.can_reach_region("T19", player) and
+        state.can_reach_region("V24", player) and
+        state.can_reach_region("K20", player)
     )
