@@ -166,7 +166,7 @@ def void_gate_open(state: CollectionState, player: int) -> bool:
 
 def flower_puzzle_completion(state: CollectionState, world: "GlyphsWorld", target: int=3) -> bool:
     """
-    If used in an entrance access rule, wrap with `multiworld.register_indirect_condition(world.get_region("Region 1E"), <foo>)`.
+    If used in an entrance access rule, wrap with `multiworld.register_indirect_condition(world.get_region("M4"), <foo>)`.
     """
     player = world.player
     completion = 0
