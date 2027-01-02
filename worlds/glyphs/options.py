@@ -183,20 +183,19 @@ class DashPuzzlesSolved(Toggle):
     display_name = "Assume Puzzles Solved"
     default = False
 
-class LogicalWallJumps(Toggle):
+class LogicalWallJumps(Choice):
     """
-    Considers skips utilizing wall jumps in logic.
+    Consider skips utilizing wall jumps in logic.
+    Basic: Only skips requiring a single wall jump which you can retry as much as you want are considered in logic
+    Advanced: Chaining two to three wall jumps or preforming singular wall jumps under time pressure may be required
+    Extreme: Preforming 4 or more consecutive wall jumps may be required
     """
-    display_name = "Wall Jumps in Logic"
-    default = False
-
-## Very niche and if it ever ends up being logically relevant, it will probably just be out of logic anyway
-# class LogicalWallJumpChains(Toggle):
-#    """
-#    Considers skips that require multiple consecutive wall jumps (2-3) in logic.
-#    Does nothing if "Wall Jumps in Logic" is not enabled.
-#    """
-#    display_name = "Wall Jump Chains in Logic"
+    display_name = "Wall Jump Skips"
+    option_none = 0
+    option_basic = 1
+    option_advanced = 2
+    option_extreme = 3
+    default = option_none
 
 class FlowerPuzzleSkips(Toggle):
     """

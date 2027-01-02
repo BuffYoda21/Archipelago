@@ -51,7 +51,6 @@ class GlyphsWorld(World):
 
     # Macros to be used in logic_macros.py
     macro_init: bool
-    wall_jump_rule: Callable[[CollectionState], bool]
     can_fight_rule: Callable[[CollectionState], bool]
     wizard_available_rule: Callable[[CollectionState], bool]
     wraith_available_rule: Callable[[CollectionState], bool]
@@ -112,7 +111,7 @@ class GlyphsWorld(World):
         r1_roadblock_button_1 = self.buttons["I6"]
         r1_roadblock_button_2 = self.buttons["I9"]
 
-        if r1_roadblock_button_1.is_broken and not self.options.logical_wall_jumps.value:
+        if r1_roadblock_button_1.is_broken and self.options.logical_wall_jumps.value == self.options.logical_wall_jumps.option_none:
             self.multiworld.early_items[self.player][r1_roadblock_button_1.shard_name] = 1
         if r1_roadblock_button_2.is_broken:
             self.multiworld.early_items[self.player][r1_roadblock_button_2.shard_name] = 1
@@ -188,6 +187,7 @@ class GlyphsWorld(World):
             },
             "option_names": {
                 "goal":                 ["False Ending", "Good Ending", "True Ending", "All Star Endings", "Epilogue", "All Endings"],
+                "logic_wall_jumps":     ["None", "Basic", "Advanced", "Extreme"],
                 "wraith_requirements":  ["None", "Vanilla", "Intended", "Silver Shards", "Gold Shards", "Smile Tokens", "Rune Cubes", "Glyphstones"],
             },
             "shop_prices": prices,

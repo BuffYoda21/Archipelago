@@ -11,11 +11,6 @@ if TYPE_CHECKING:
 def set_macro_rules(world: "GlyphsWorld") -> None:
     player = world.player
 
-    if world.options.logical_wall_jumps.value:
-        world.wall_jump_rule = lambda state: True
-    else:
-        world.wall_jump_rule = lambda state: False
-
     if world.options.swordless_combat.value:
         world.can_fight_rule = lambda state: state.has(PROG_SWORD, player, 1) or state.has(PROG_DASH, player, 2)
     else:
@@ -54,9 +49,6 @@ def has_sword(state: CollectionState, player: int) -> bool:
 
 def can_dash_attack(state: CollectionState, player: int) -> bool:
     return state.has(PROG_DASH, player, 2)
-
-def can_wall_jump(state: CollectionState, world: "GlyphsWorld") -> bool:
-    return world.wall_jump_rule(state)
 
 def can_press_buttons(state: CollectionState, world: "GlyphsWorld", button_list: list[str], allowed_faults: int=0) -> bool:
     player = world.player
@@ -171,16 +163,15 @@ def flower_puzzle_completion(state: CollectionState, world: "GlyphsWorld", targe
     """
     player = world.player
     completion = 0
-    wall_jump = can_wall_jump(state, world)
     if target <= 0:
         return True
-    if state.can_reach_region("M4", player) and can_press_buttons(state, world, ["L1 3rd Lowest", "L1 4th Lowest"]) and (wall_jump or can_press_buttons(state, world, ["K1 Lower"])):
+    if state.can_reach_region("M4", player) and can_press_buttons(state, world, ["L1 3rd Lowest", "L1 4th Lowest"]) and (world.options.logical_wall_jumps.value >= world.options.logical_wall_jumps.option_basic or can_press_buttons(state, world, ["K1 Lower"])):
         completion += 1
         if completion >= target:
             return True
     else:
         return False
-    if can_press_buttons(state, world, ["J2", "I9", "I12", "G18", "F18", "F18 Plat", "K20 Left"]) and (wall_jump or can_press_buttons(state, world, ["I6"])) and (can_parry(state, player) or (get_button_color(world, "E18 Middle") != ButtonColor.BLACK and can_press_buttons(state, world, ["E18 Upper Left", "E18 Middle"]))):
+    if can_press_buttons(state, world, ["J2", "I9", "I12", "G18", "F18", "F18 Plat", "K20 Left"]) and (world.options.logical_wall_jumps.value >= world.options.logical_wall_jumps.option_basic or can_press_buttons(state, world, ["I6"])) and (can_parry(state, player) or (get_button_color(world, "E18 Middle") != ButtonColor.BLACK and can_press_buttons(state, world, ["E18 Upper Left", "E18 Middle"]))):
         completion += 1
         if completion >= target:
             return True
