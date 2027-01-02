@@ -11,6 +11,7 @@ from .options import GlyphsOptions, option_groups
 from .regions import create_regions
 from .rules import set_rules, connect_entrances
 from .buttons import get_broken_button_ids, get_shard_bundle_spoiler_data, init_buttons, load_button_spoiler_data, load_shard_bundle_spoiler_data, randomize_buttons, get_raw_button_color_data, get_button_color_spoiler_data, get_broken_button_spoiler_data
+from .literals import *
 
 class GlyphsWeb(WebWorld):
     theme = "stone"
@@ -90,10 +91,10 @@ class GlyphsWorld(World):
         if not self.is_ut:
             self.validate_options()
 
-        self.multiworld.push_precollected(create_item(self, "Map"))
+        self.multiworld.push_precollected(create_item(self, MAP))
         # Rules will never need to explicitly check for one dash anymore but dash attack and fast dash attack
         # still are represented as 2-3 progressive orbs respectively to avoid confusion.
-        self.multiworld.push_precollected(create_item(self, "Progressive Dash Orb"))
+        self.multiworld.push_precollected(create_item(self, PROG_DASH))
 
         if not self.options.hat_shuffle.value:
             for item_name, item_data in hats.items():
@@ -101,9 +102,9 @@ class GlyphsWorld(World):
                     self.multiworld.push_precollected(create_item(self, item_name))
 
         if self.options.starting_sword.value:
-            self.multiworld.push_precollected(create_item(self, "Progressive Sword"))
+            self.multiworld.push_precollected(create_item(self, PROG_SWORD))
         elif not self.options.swordless_combat.value:
-            self.multiworld.early_items[self.player]["Progressive Sword"] = 1
+            self.multiworld.early_items[self.player][PROG_SWORD] = 1
 
         if not self.is_ut:
             randomize_buttons(self, self.options.random_button_color_percent.value, self.options.button_shard_percent.value)

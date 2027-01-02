@@ -3,6 +3,7 @@ from typing import TYPE_CHECKING
 
 from .buttons import get_button_color, get_shard_bundle_from_shard
 from .types import ButtonColor, ButtonData
+from literals import *
 
 if TYPE_CHECKING:
     from . import GlyphsWorld
@@ -16,43 +17,43 @@ def set_macro_rules(world: "GlyphsWorld") -> None:
         world.wall_jump_rule = lambda state: False
 
     if world.options.swordless_combat.value:
-        world.can_fight_rule = lambda state: state.has("Progressive Sword", player, 1) or state.has("Progressive Dash Orb", player, 2)
+        world.can_fight_rule = lambda state: state.has(PROG_SWORD, player, 1) or state.has(PROG_DASH, player, 2)
     else:
-        world.can_fight_rule = lambda state: state.has("Progressive Sword", player, 1)
+        world.can_fight_rule = lambda state: state.has(PROG_SWORD, player, 1)
 
     required_glyphstones = world.options.wizard_requirements.value
-    world.wizard_available_rule = lambda state: state.has("Glyphstone", player, required_glyphstones)
+    world.wizard_available_rule = lambda state: state.has(GLYPHSTONE, player, required_glyphstones)
 
     key = world.options.wraith_requirements.current_key.lower()
     if key == "none":
         world.wraith_available_rule = lambda state: True
     elif key == "vanilla":
-        world.wraith_available_rule = lambda state: state.has("Silver Shard", player, 15)
+        world.wraith_available_rule = lambda state: state.has(SILVER_SHARD, player, 15)
     elif key == "intended":
-        world.wraith_available_rule = lambda state: state.has("Silver Shard", player, 15) and state.has("Glyphstone", player, 3)
+        world.wraith_available_rule = lambda state: state.has(SILVER_SHARD, player, 15) and state.has(GLYPHSTONE, player, 3)
     elif key == "silver_shards":
         count = world.options.wraith_silver_count.value
-        world.wraith_available_rule = lambda state: state.has("Silver Shard", player, count)
+        world.wraith_available_rule = lambda state: state.has(SILVER_SHARD, player, count)
     elif key == "gold_shards":
         count = world.options.wraith_gold_count.value
-        world.wraith_available_rule = lambda state: state.has("Gold Shard", player, count)
+        world.wraith_available_rule = lambda state: state.has(GOLD_SHARD, player, count)
     elif key == "smile_tokens":
         count = world.options.wraith_smile_count.value
-        world.wraith_available_rule = lambda state: state.has("Smile Token", player, count)
+        world.wraith_available_rule = lambda state: state.has(SMILE_TOKEN, player, count)
     elif key == "rune_cubes":
         count = world.options.wraith_rune_count.value
-        world.wraith_available_rule = lambda state: state.has("Rune Cube", player, count)
+        world.wraith_available_rule = lambda state: state.has(RUNE_CUBE, player, count)
     elif key == "glyphstones":
         count = world.options.wraith_glyphstone_count.value
-        world.wraith_available_rule = lambda state: state.has("Glyphstone", player, count)
+        world.wraith_available_rule = lambda state: state.has(GLYPHSTONE, player, count)
 
     world.macro_init = True
 
 def has_sword(state: CollectionState, player: int) -> bool:
-    return state.has("Progressive Sword", player, 1)
+    return state.has(PROG_SWORD, player, 1)
 
 def can_dash_attack(state: CollectionState, player: int) -> bool:
-    return state.has("Progressive Dash Orb", player, 2)
+    return state.has(PROG_DASH, player, 2)
 
 def can_wall_jump(state: CollectionState, world: "GlyphsWorld") -> bool:
     return world.wall_jump_rule(state)
@@ -60,9 +61,9 @@ def can_wall_jump(state: CollectionState, world: "GlyphsWorld") -> bool:
 def can_press_buttons(state: CollectionState, world: "GlyphsWorld", button_list: list[str], allowed_faults: int=0) -> bool:
     player = world.player
     items = state.prog_items[player]
-    prog_dash = items["Progressive Dash Orb"]
-    has_parry = items["Progressive Parry"] >= 1
-    has_sword = items["Progressive Sword"] >= 1
+    prog_dash = items[PROG_DASH]
+    has_parry = items[PROG_PARRY] >= 1
+    has_sword = items[PROG_SWORD] >= 1
     faults = 0
 
     for key in button_list:
@@ -100,33 +101,33 @@ def between_completion(state: CollectionState, world: "GlyphsWorld", missing_all
     return can_press_buttons(state, world, buttons_to_check, missing_allowed)
 
 def can_press_green_buttons(state: CollectionState, player: int) -> bool:
-    return state.has("Progressive Sword", player, 1) or state.has("Progressive Dash Orb", player, 2)
+    return state.has(PROG_SWORD, player, 1) or state.has(PROG_DASH, player, 2)
 
 def can_fight(state: CollectionState, world: "GlyphsWorld") -> bool:
     return world.can_fight_rule(state)
 
 def can_warp(state: CollectionState, player: int) -> bool:
-    return state.has("Map", player)
+    return state.has(MAP, player)
 
 def has_grapple(state: CollectionState, player: int) -> bool:
-    return state.has("Grapple", player)
+    return state.has(GRAPPLE, player)
 
 def can_parry(state: CollectionState, player: int) -> bool:
-    return state.has("Progressive Parry", player, 1)
+    return state.has(PROG_PARRY, player, 1)
 
 def serpent_door_open(state: CollectionState, world: "GlyphsWorld") -> bool:
     player = world.player
-    return state.has("Serpent Lock 1", player) and state.has("Serpent Lock 2", player) and state.has("Serpent Lock 3", player) and can_press_buttons(state, world, ["I17"])
+    return state.has(SERPENT_LOCK_1, player) and state.has(SERPENT_LOCK_2, player) and state.has(SERPENT_LOCK_3, player) and can_press_buttons(state, world, ["I17"])
 
 def stalker_sigils_present(state: CollectionState, player: int) -> bool:
-    return state.has("False Ending", player)
+    return state.has(FALSE_ENDING, player)
 
 def shadow_chase_open(state: CollectionState, world: "GlyphsWorld") -> bool:
     player = world.player
-    return state.has("Stalker Sigil 1", player) and state.has("Stalker Sigil 2", player) and state.has("Stalker Sigil 3", player) and can_press_buttons(state, world, ["D20"])
+    return state.has(SIGIL_1, player) and state.has(SIGIL_2, player) and state.has(SIGIL_3, player) and can_press_buttons(state, world, ["D20"])
 
 def has_clarity(state: CollectionState, player: int) -> bool:
-    return state.has("Clarity", player)
+    return state.has(CLARITY, player)
 
 def wizard_fight_available(state: CollectionState, world: "GlyphsWorld") -> bool:
     return world.wizard_available_rule(state)
@@ -135,34 +136,34 @@ def wraith_fight_available(state: CollectionState, world: "GlyphsWorld") -> bool
     return world.wraith_available_rule(state)
 
 def defeated_runic_construct(state: CollectionState, player: int) -> bool:
-    return state.has("Defeat Runic Construct", player)
+    return state.has(DEFEAT_RUNIC_CONSTRUCT, player)
 
 def defeated_gilded_serpent(state: CollectionState, player: int) -> bool:
-    return state.has("Defeat Gilded Serpent", player)
+    return state.has(DEFEAT_GILDED_SERPENT, player)
 
 def collapse_available(state: CollectionState, player: int) -> bool:
-    return state.has("Collapse Unlock", player)
+    return state.has(DEFEAT_WIZARD, player)
 
 def wizard_true_defeat(state: CollectionState, player: int) -> bool:
-    return state.has("Wizard True Defeat", player)
+    return state.has(TRUE_DEFEAT_WIZARD, player)
 
 def defeated_spearman(state: CollectionState, player: int) -> bool:
-    return state.has("Defeat Spearman", player)
+    return state.has(DEFEAT_SPEARMAN, player)
 
 def defeated_null(state: CollectionState, player: int) -> bool:
-    return state.has("Defeat Null", player)
+    return state.has(DEFEAT_NULL, player)
 
 def act_1_available(state: CollectionState, player: int) -> bool:
-    return state.has("Last Fracture", player)
+    return state.has(LAST_FRACTURE, player)
 
 def act_2_available(state: CollectionState, player: int) -> bool:
-    return state.has("Clear Act 1", player)
+    return state.has(CLEAR_ACT_1, player)
 
 def act_3_available(state: CollectionState, player: int) -> bool:
-    return state.has("Clear Act 2", player)
+    return state.has(CLEAR_ACT_2, player)
 
 def void_gate_open(state: CollectionState, player: int) -> bool:
-    return state.has("Void Gate Shard", player, 7)
+    return state.has(VOID_GATE_SHARD, player, 7)
 
 def flower_puzzle_completion(state: CollectionState, world: "GlyphsWorld", target: int=3) -> bool:
     """

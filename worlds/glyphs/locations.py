@@ -3,6 +3,7 @@ from typing import Dict, TYPE_CHECKING
 from .utils import button_id_to_region_name
 from .types import LocData
 from .buttons import glyphs_buttons
+from .literals import *
 
 if TYPE_CHECKING:
     from . import GlyphsWorld
@@ -146,30 +147,30 @@ buttonsanity_locations = {
 }
 
 event_locations = {
-    "Defeat Runic Construct":                LocData(None, "M3"),
-    "Stalker Sigil 1":                       LocData(None, "M3"),
-    "Serpent Lock 1":                        LocData(None, "C14"),
-    "Serpent Lock 2":                        LocData(None, "C16"),
-    "Serpent Lock 3":                        LocData(None, "P15"),
-    "Defeat Gilded Serpent":                 LocData(None, "J20"),
-    "Stalker Sigil 2":                       LocData(None, "K20"),
-    "Stalker Sigil 3":                       LocData(None, "K14"),
-    "Solve Flower Puzzle":                   LocData(None, "P16"),
-    "Collapse Unlock":                       LocData(None, "U17"),
-    "Wizard True Defeat":                    LocData(None, "U17"),
-    "Defeat Spearman":                       LocData(None, "L10"),
-    "Good Ending":                           LocData(None, "AD9"),
-    "Last Fracture":                         LocData(None, "AD9"),
-    "False Ending":                          LocData(None, "Collapse"),
-    "Smilemask Ending":                      LocData(None, "Smile Shop"),
-    "Defeat Null":                           LocData(None, "O27"),
-    "Clarity":                               LocData(None, "O28"),
-    "Perfect Clarity":                       LocData(None, "O28"),
-    "Omnipotence Ending":                    LocData(None, "Act 1"),
-    "Clear Act 1":                           LocData(None, "Act 1"),
-    "Clear Act 2":                           LocData(None, "Act 2"),
-    "True Ending":                           LocData(None, "Act 3"),
-    "Epilogue Ending":                       LocData(None, "Epilogue"),
+    DEFEAT_RUNIC_CONSTRUCT: LocData(None, "M3"),
+    SIGIL_1:                LocData(None, "M3"),
+    SERPENT_LOCK_1:         LocData(None, "C14"),
+    SERPENT_LOCK_2:         LocData(None, "C16"),
+    SERPENT_LOCK_3:         LocData(None, "P15"),
+    DEFEAT_GILDED_SERPENT:  LocData(None, "J20"),
+    SIGIL_2:                LocData(None, "K20"),
+    SIGIL_3:                LocData(None, "K14"),
+    SOLVE_FLOWER_PUZZLE:    LocData(None, "P16"),
+    DEFEAT_WIZARD:          LocData(None, "U17"),
+    TRUE_DEFEAT_WIZARD:     LocData(None, "U17"),
+    DEFEAT_SPEARMAN:        LocData(None, "L10"),
+    GOOD_ENDING:            LocData(None, "AD9"),
+    LAST_FRACTURE:          LocData(None, "AD9"),
+    FALSE_ENDING:           LocData(None, "Collapse"),
+    SMILEMASK_ENDING:       LocData(None, "Smile Shop"),
+    DEFEAT_NULL:            LocData(None, "O27"),
+    CLARITY:                LocData(None, "O28"),
+    PERFECT_CLARITY:        LocData(None, "O28"),
+    OMNIPOTENCE:            LocData(None, "Act 1"),
+    CLEAR_ACT_1:            LocData(None, "Act 1"),
+    CLEAR_ACT_2:            LocData(None, "Act 2"),
+    TRUE_ENDING:            LocData(None, "Act 3"),
+    EPILOGUE_ENDING:        LocData(None, "Epilogue"),
 }
 
 location_table = {

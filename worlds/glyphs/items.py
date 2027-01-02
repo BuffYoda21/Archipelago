@@ -2,6 +2,7 @@ from BaseClasses import Item, ItemClassification
 from .buttons import get_broken_button_ids, get_broken_buttons, get_shard_name, glyphs_buttons
 from .types import ItemData, GlyphsItem, ShardBundleData
 from .locations import get_total_locations
+from literals import *
 from typing import List, TYPE_CHECKING
 
 if TYPE_CHECKING:
@@ -21,13 +22,13 @@ def create_itempool(world: "GlyphsWorld") -> List[Item]:
             item_data.count
         )
     
-    world.items.pop("Map")
+    world.items.pop(MAP)
 
     if world.options.starting_sword.value:
-        sword = world.items["Progressive Sword"]
+        sword = world.items[PROG_SWORD]
         assert sword.count is not None
 
-        world.items["Progressive Sword"] = ItemData(
+        world.items[PROG_SWORD] = ItemData(
             1, 
             ItemClassification.progression | ItemClassification.useful,
             sword.count - 1
@@ -78,32 +79,32 @@ def create_itempool(world: "GlyphsWorld") -> List[Item]:
     return itempool
 
 def place_event_items(world: "GlyphsWorld") -> None:
-    world.multiworld.get_location("Defeat Runic Construct", world.player).place_locked_item(create_event_item(world, "Defeat Runic Construct"))
-    world.multiworld.get_location("Serpent Lock 1",         world.player).place_locked_item(create_event_item(world, "Serpent Lock 1"))
-    world.multiworld.get_location("Serpent Lock 2",         world.player).place_locked_item(create_event_item(world, "Serpent Lock 2"))
-    world.multiworld.get_location("Serpent Lock 3",         world.player).place_locked_item(create_event_item(world, "Serpent Lock 3"))
-    world.multiworld.get_location("Defeat Gilded Serpent",  world.player).place_locked_item(create_event_item(world, "Defeat Gilded Serpent"))
-    world.multiworld.get_location("Stalker Sigil 1",        world.player).place_locked_item(create_event_item(world, "Stalker Sigil 1"))
-    world.multiworld.get_location("Stalker Sigil 2",        world.player).place_locked_item(create_event_item(world, "Stalker Sigil 2"))
-    world.multiworld.get_location("Stalker Sigil 3",        world.player).place_locked_item(create_event_item(world, "Stalker Sigil 3"))
-    world.multiworld.get_location("Solve Flower Puzzle",    world.player).place_locked_item(create_event_item(world, "Solve Flower Puzzle"))
-    world.multiworld.get_location("Collapse Unlock",        world.player).place_locked_item(create_event_item(world, "Collapse Unlock"))
-    world.multiworld.get_location("Wizard True Defeat",     world.player).place_locked_item(create_event_item(world, "Wizard True Defeat"))
-    world.multiworld.get_location("Defeat Spearman",        world.player).place_locked_item(create_event_item(world, "Defeat Spearman"))
-    world.multiworld.get_location("Defeat Null",            world.player).place_locked_item(create_event_item(world, "Defeat Null"))
-    world.multiworld.get_location("Clarity",                world.player).place_locked_item(create_event_item(world, "Clarity"))
-    world.multiworld.get_location("Last Fracture",          world.player).place_locked_item(create_event_item(world, "Last Fracture"))
-    world.multiworld.get_location("Clear Act 1",            world.player).place_locked_item(create_event_item(world, "Clear Act 1"))
-    world.multiworld.get_location("Clear Act 2",            world.player).place_locked_item(create_event_item(world, "Clear Act 2"))
+    world.multiworld.get_location(DEFEAT_RUNIC_CONSTRUCT, world.player).place_locked_item(create_event_item(world, DEFEAT_RUNIC_CONSTRUCT))
+    world.multiworld.get_location(SERPENT_LOCK_1,         world.player).place_locked_item(create_event_item(world, SERPENT_LOCK_1))
+    world.multiworld.get_location(SERPENT_LOCK_2,         world.player).place_locked_item(create_event_item(world, SERPENT_LOCK_2))
+    world.multiworld.get_location(SERPENT_LOCK_3,         world.player).place_locked_item(create_event_item(world, SERPENT_LOCK_3))
+    world.multiworld.get_location(DEFEAT_GILDED_SERPENT,  world.player).place_locked_item(create_event_item(world, DEFEAT_GILDED_SERPENT))
+    world.multiworld.get_location(SIGIL_1,                world.player).place_locked_item(create_event_item(world, SIGIL_1))
+    world.multiworld.get_location(SIGIL_2,                world.player).place_locked_item(create_event_item(world, SIGIL_2))
+    world.multiworld.get_location(SIGIL_3,                world.player).place_locked_item(create_event_item(world, SIGIL_3))
+    world.multiworld.get_location(SOLVE_FLOWER_PUZZLE,    world.player).place_locked_item(create_event_item(world, SOLVE_FLOWER_PUZZLE))
+    world.multiworld.get_location(DEFEAT_WIZARD,          world.player).place_locked_item(create_event_item(world, DEFEAT_WIZARD))
+    world.multiworld.get_location(TRUE_DEFEAT_WIZARD,     world.player).place_locked_item(create_event_item(world, TRUE_DEFEAT_WIZARD))
+    world.multiworld.get_location(DEFEAT_SPEARMAN,        world.player).place_locked_item(create_event_item(world, DEFEAT_SPEARMAN))
+    world.multiworld.get_location(DEFEAT_NULL,            world.player).place_locked_item(create_event_item(world, DEFEAT_NULL))
+    world.multiworld.get_location(CLARITY,                world.player).place_locked_item(create_event_item(world, CLARITY))
+    world.multiworld.get_location(LAST_FRACTURE,          world.player).place_locked_item(create_event_item(world, LAST_FRACTURE))
+    world.multiworld.get_location(CLEAR_ACT_1,            world.player).place_locked_item(create_event_item(world, CLEAR_ACT_1))
+    world.multiworld.get_location(CLEAR_ACT_2,            world.player).place_locked_item(create_event_item(world, CLEAR_ACT_2))
 
 def place_goals(world: "GlyphsWorld") -> None:
-    world.multiworld.get_location("False Ending",           world.player).place_locked_item(create_event_item(world, "False Ending"))
-    world.multiworld.get_location("Good Ending",            world.player).place_locked_item(create_event_item(world, "Good Ending"))
-    world.multiworld.get_location("True Ending",            world.player).place_locked_item(create_event_item(world, "True Ending"))
-    world.multiworld.get_location("Perfect Clarity",        world.player).place_locked_item(create_event_item(world, "Perfect Clarity"))
-    world.multiworld.get_location("Smilemask Ending",       world.player).place_locked_item(create_event_item(world, "Smilemask Ending"))
-    world.multiworld.get_location("Omnipotence Ending",     world.player).place_locked_item(create_event_item(world, "Omnipotence Ending"))
-    world.multiworld.get_location("Epilogue Ending",        world.player).place_locked_item(create_event_item(world, "Epilogue Ending"))
+    world.multiworld.get_location(FALSE_ENDING,           world.player).place_locked_item(create_event_item(world, FALSE_ENDING))
+    world.multiworld.get_location(GOOD_ENDING,            world.player).place_locked_item(create_event_item(world, GOOD_ENDING))
+    world.multiworld.get_location(TRUE_ENDING,            world.player).place_locked_item(create_event_item(world, TRUE_ENDING))
+    world.multiworld.get_location(PERFECT_CLARITY,        world.player).place_locked_item(create_event_item(world, PERFECT_CLARITY))
+    world.multiworld.get_location(SMILEMASK_ENDING,       world.player).place_locked_item(create_event_item(world, SMILEMASK_ENDING))
+    world.multiworld.get_location(OMNIPOTENCE,            world.player).place_locked_item(create_event_item(world, OMNIPOTENCE))
+    world.multiworld.get_location(EPILOGUE_ENDING,        world.player).place_locked_item(create_event_item(world, EPILOGUE_ENDING))
 
 def create_item(world: "GlyphsWorld", name: str) -> Item:
     data = item_table[name]
@@ -137,50 +138,50 @@ def create_junk_items(world: "GlyphsWorld", count: int) -> List[Item]:
     return junk_pool
 
 progression_items = {
-# ---Item Name-----------------------------ap_code-----------------------classifications------------------------------------count(default=1)---
+# ---Item Name---------------ap_code-----------------------classifications------------------------------------count(default=1)---
     
     # Upgrades
-    "Progressive Sword":             ItemData(1,     ItemClassification.progression | ItemClassification.useful,                2),
-    "Progressive Dash Orb":          ItemData(2,     ItemClassification.progression | ItemClassification.useful,                2),
-    "Map":                           ItemData(3,     ItemClassification.progression | ItemClassification.useful,                0),     # decided to make this a starting item
-    "Grapple":                       ItemData(4,     ItemClassification.progression | ItemClassification.useful,                1),
-    "Progressive Parry":             ItemData(5,     ItemClassification.progression | ItemClassification.useful,                2),
-    "Shroud":                        ItemData(6,     ItemClassification.progression | ItemClassification.useful,                1),
-    "Progressive Essence of George": ItemData(7,     ItemClassification.progression | ItemClassification.useful,                2),
+    PROG_SWORD:         ItemData(1,     ItemClassification.progression | ItemClassification.useful,                2),
+    PROG_DASH:          ItemData(2,     ItemClassification.progression | ItemClassification.useful,                2),
+    MAP:                ItemData(3,     ItemClassification.progression | ItemClassification.useful,                0),  # decided to make this a starting item
+    GRAPPLE:            ItemData(4,     ItemClassification.progression | ItemClassification.useful,                1),
+    PROG_PARRY:         ItemData(5,     ItemClassification.progression | ItemClassification.useful,                2),
+    SHROUD:             ItemData(6,     ItemClassification.progression | ItemClassification.useful,                1),
+    PROG_ESSENCE:       ItemData(7,     ItemClassification.progression | ItemClassification.useful,                2),
 
     # Collectables
-    "Silver Shard":                  ItemData(8,     ItemClassification.progression_skip_balancing | ItemClassification.useful, 15),
-    "Gold Shard":                    ItemData(9,     ItemClassification.progression | ItemClassification.useful,                3),
-    "Smile Token":                   ItemData(10,    ItemClassification.progression_skip_balancing,                             10),
-    "Rune Cube":                     ItemData(11,    ItemClassification.progression,                                            3),
-    "Void Gate Shard":               ItemData(12,    ItemClassification.progression_skip_balancing,                             7),
-    "Glyphstone":                    ItemData(13,    ItemClassification.progression,                                            3),
-    "Seeds":                         ItemData(16,    ItemClassification.progression_deprioritized_skip_balancing,               10),
+    SILVER_SHARD:       ItemData(8,     ItemClassification.progression_skip_balancing | ItemClassification.useful, 15),
+    GOLD_SHARD:         ItemData(9,     ItemClassification.progression | ItemClassification.useful,                3),
+    SMILE_TOKEN:        ItemData(10,    ItemClassification.progression_skip_balancing,                             10),
+    RUNE_CUBE:          ItemData(11,    ItemClassification.progression,                                            3),
+    VOID_GATE_SHARD:    ItemData(12,    ItemClassification.progression_skip_balancing,                             7),
+    GLYPHSTONE:         ItemData(13,    ItemClassification.progression,                                            3),
+    SEEDS:              ItemData(16,    ItemClassification.progression_deprioritized_skip_balancing,               10),
 }
 
 hats = {
-    "Pink Bow":                      ItemData(17,    ItemClassification.filler,                                                 1),
-    "Propeller Hat":                 ItemData(18,    ItemClassification.filler,                                                 1),
-    "Traffic Cone":                  ItemData(19,    ItemClassification.filler,                                                 1),
-    "John Hat":                      ItemData(20,    ItemClassification.filler,                                                 1),
-    "Top Hat":                       ItemData(21,    ItemClassification.filler,                                                 1),
-    "Fez":                           ItemData(22,    ItemClassification.filler,                                                 1),
-    "Party Hat":                     ItemData(23,    ItemClassification.filler,                                                 1),
-    "Bomb Hat":                      ItemData(24,    ItemClassification.filler,                                                 1),
-    "Crown":                         ItemData(25,    ItemClassification.filler,                                                 1),
-    "Progressive Chicken Hat":       ItemData(26,    ItemClassification.filler,                                                 2),
+    BOW:                ItemData(17,    ItemClassification.filler,                                                 1),
+    PROPELLER_HAT:      ItemData(18,    ItemClassification.filler,                                                 1),
+    TRAFFIC_CONE:       ItemData(19,    ItemClassification.filler,                                                 1),
+    JOHN_HAT:           ItemData(20,    ItemClassification.filler,                                                 1),
+    TOP_HAT:            ItemData(21,    ItemClassification.filler,                                                 1),
+    FEZ:                ItemData(22,    ItemClassification.filler,                                                 1),
+    PARTY_HAT:          ItemData(23,    ItemClassification.filler,                                                 1),
+    BOMB_HAT:           ItemData(24,    ItemClassification.filler,                                                 1),
+    CROWN:              ItemData(25,    ItemClassification.filler,                                                 1),
+    PROG_CHICKEN_HAT:   ItemData(26,    ItemClassification.filler,                                                 2),
 }
 
 junk_items = {
     # Junk Items
-    "HP Refill":                     ItemData(27,    ItemClassification.filler,                                                 0),
+    HP_REFILL:          ItemData(27,    ItemClassification.filler,                                                 0),
 
     # Traps
-    "Momentum Trap":                 ItemData(28,    ItemClassification.trap,                                                   0),
-    "John Trap":                     ItemData(29,    ItemClassification.trap,                                                   0),
-    "Slow Trap":                     ItemData(30,    ItemClassification.trap,                                                   0),
-    "Screen Flip Trap":              ItemData(31,    ItemClassification.trap,                                                   0),
-    "Dash Trap":                     ItemData(32,    ItemClassification.trap,                                                   0),
+    MOMENTUM_TRAP:      ItemData(28,    ItemClassification.trap,                                                   0),
+    JOHN_TRAP:          ItemData(29,    ItemClassification.trap,                                                   0),
+    SLOW_TRAP:          ItemData(30,    ItemClassification.trap,                                                   0),
+    SCREEN_FLIP_TRAP:   ItemData(31,    ItemClassification.trap,                                                   0),
+    DASH_TRAP:          ItemData(32,    ItemClassification.trap,                                                   0),
 }
 
 button_shards = {
@@ -192,41 +193,41 @@ button_shards = {
 }
 
 shard_bundles = {
-    f"Shard Bundle {shard}": ItemData(
-        shard + 20000,
+    f"Shard Bundle {bundle}": ItemData(
+        bundle + 20000,
         ItemClassification.progression_deprioritized_skip_balancing,
     )
-    for shard in range((len(glyphs_buttons) + 1) // 2)
+    for bundle in range((len(glyphs_buttons) + 1) // 2)
 }
 
 event_items = {
-    "Defeat Runic Construct":        ItemData(None, ItemClassification.progression_skip_balancing),
-    "Defeat Gilded Serpent":         ItemData(None, ItemClassification.progression_skip_balancing),
-    "Collapse Unlock":               ItemData(None, ItemClassification.progression_skip_balancing),
-    "Wizard True Defeat":            ItemData(None, ItemClassification.progression_skip_balancing),
-    "Defeat Null":                   ItemData(None, ItemClassification.progression_skip_balancing),
-    "Defeat Spearman":               ItemData(None, ItemClassification.progression_skip_balancing),
-    "Serpent Lock 1":                ItemData(None, ItemClassification.progression_skip_balancing),
-    "Serpent Lock 2":                ItemData(None, ItemClassification.progression_skip_balancing),
-    "Serpent Lock 3":                ItemData(None, ItemClassification.progression_skip_balancing),
-    "Stalker Sigil 1":               ItemData(None, ItemClassification.progression_skip_balancing),
-    "Stalker Sigil 2":               ItemData(None, ItemClassification.progression_skip_balancing),
-    "Stalker Sigil 3":               ItemData(None, ItemClassification.progression_skip_balancing),
-    "Solve Flower Puzzle":           ItemData(None, ItemClassification.progression_skip_balancing),
-    "Clarity":                       ItemData(None, ItemClassification.progression_skip_balancing),
-    "Last Fracture":                 ItemData(None, ItemClassification.progression_skip_balancing),
-    "Clear Act 1":                   ItemData(None, ItemClassification.progression_skip_balancing),
-    "Clear Act 2":                   ItemData(None, ItemClassification.progression_skip_balancing),
+    DEFEAT_RUNIC_CONSTRUCT: ItemData(None, ItemClassification.progression_skip_balancing),
+    DEFEAT_GILDED_SERPENT:  ItemData(None, ItemClassification.progression_skip_balancing),
+    DEFEAT_WIZARD:          ItemData(None, ItemClassification.progression_skip_balancing),
+    TRUE_DEFEAT_WIZARD:     ItemData(None, ItemClassification.progression_skip_balancing),
+    DEFEAT_NULL:            ItemData(None, ItemClassification.progression_skip_balancing),
+    DEFEAT_SPEARMAN:        ItemData(None, ItemClassification.progression_skip_balancing),
+    SERPENT_LOCK_1:         ItemData(None, ItemClassification.progression_skip_balancing),
+    SERPENT_LOCK_2:         ItemData(None, ItemClassification.progression_skip_balancing),
+    SERPENT_LOCK_3:         ItemData(None, ItemClassification.progression_skip_balancing),
+    SIGIL_1:                ItemData(None, ItemClassification.progression_skip_balancing),
+    SIGIL_2:                ItemData(None, ItemClassification.progression_skip_balancing),
+    SIGIL_3:                ItemData(None, ItemClassification.progression_skip_balancing),
+    SOLVE_FLOWER_PUZZLE:    ItemData(None, ItemClassification.progression_skip_balancing),
+    CLARITY:                ItemData(None, ItemClassification.progression_skip_balancing),
+    LAST_FRACTURE:          ItemData(None, ItemClassification.progression_skip_balancing),
+    CLEAR_ACT_1:            ItemData(None, ItemClassification.progression_skip_balancing),
+    CLEAR_ACT_2:            ItemData(None, ItemClassification.progression_skip_balancing),
 }
 
 goal_items = {
-    "False Ending":                  ItemData(None, ItemClassification.progression_skip_balancing),
-    "Good Ending":                   ItemData(None, ItemClassification.progression_skip_balancing),
-    "True Ending":                   ItemData(None, ItemClassification.progression_skip_balancing),
-    "Perfect Clarity":               ItemData(None, ItemClassification.progression_skip_balancing),
-    "Smilemask Ending":              ItemData(None, ItemClassification.progression_skip_balancing),
-    "Omnipotence Ending":            ItemData(None, ItemClassification.progression_skip_balancing),
-    "Epilogue Ending":               ItemData(None, ItemClassification.progression_skip_balancing),
+    FALSE_ENDING:           ItemData(None, ItemClassification.progression_skip_balancing),
+    GOOD_ENDING:            ItemData(None, ItemClassification.progression_skip_balancing),
+    TRUE_ENDING:            ItemData(None, ItemClassification.progression_skip_balancing),
+    PERFECT_CLARITY:        ItemData(None, ItemClassification.progression_skip_balancing),
+    SMILEMASK_ENDING:       ItemData(None, ItemClassification.progression_skip_balancing),
+    OMNIPOTENCE:            ItemData(None, ItemClassification.progression_skip_balancing),
+    EPILOGUE_ENDING:        ItemData(None, ItemClassification.progression_skip_balancing),
 }
 
 item_table = {
