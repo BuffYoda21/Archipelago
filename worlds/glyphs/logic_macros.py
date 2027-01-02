@@ -3,7 +3,7 @@ from typing import TYPE_CHECKING
 
 from .buttons import get_button_color, get_shard_bundle_from_shard
 from .types import ButtonColor, ButtonData
-from literals import *
+from .literals import *
 
 if TYPE_CHECKING:
     from . import GlyphsWorld
